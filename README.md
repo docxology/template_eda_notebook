@@ -14,6 +14,8 @@ cells. Exemplar roster:
 > infrastructure-free; `scripts/eda_analysis.py` imports the monorepo's
 > `infrastructure` package.
 
+Read the [published manuscript with figures](https://docxology.github.io/template_eda_notebook/).
+
 Start with the [documentation index](docs/README.md) and [quickstart](docs/quickstart.md).
 
 ## When to use this template
