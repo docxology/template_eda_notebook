@@ -69,8 +69,8 @@ the [pinned runner's TeX packages](https://github.com/docxology/template/blob/87
 Run both stages from the runner root:
 
 ```sh
-uv run python scripts/pipeline/stage_03_render.py --project working/template_eda_notebook
-uv run python scripts/pipeline/stage_04_validate.py --project working/template_eda_notebook
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/template_eda_notebook
+uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/template_eda_notebook
 ```
 
 The [configuration](manuscript/config.yaml) controls publication metadata and render
