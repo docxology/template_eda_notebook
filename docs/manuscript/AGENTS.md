@@ -55,7 +55,7 @@ figure-data preparer in `src/eda/figures.py`:
 
 1. Add a figure-data preparer to `src/eda/figures.py` (returns a dataclass of
    numbers; no matplotlib) and a test in `tests/test_figures.py`.
-2. Plot it in [`../scripts/eda_analysis.py`](../../scripts/eda_analysis.py) and
+2. Plot it in [`../../scripts/eda_analysis.py`](../../scripts/eda_analysis.py) and
    write the PNG under `output/figures/`.
 3. Reference it in a manuscript section with a Pandoc image line and `{#fig:…}`.
 
@@ -64,14 +64,8 @@ figure-data preparer in `src/eda/figures.py`:
 1. **Update the prose** in `02_methodology.md` / `03_results.md` to match the
    code.
 2. **Add or extend tests** in the matching `tests/test_*.py`.
-3. **Regenerate analysis outputs**:
-   ```bash
-   uv run python projects/working/template_eda_notebook/scripts/eda_analysis.py
-   ```
-4. **Render PDF** from the pinned Template checkout root:
-   ```bash
-   uv run python scripts/pipeline/stage_03_render.py --project working/template_eda_notebook
-   ```
+3. **Regenerate analysis outputs** using the [pinned quickstart](../quickstart.md#generate-analysis).
+4. **Render and validate** using the [same prepared runner](../quickstart.md#render-and-validate).
 5. **Verify figures and the summary table appear** in the rendered PDF.
 
 ## Conventions
@@ -87,6 +81,6 @@ figure-data preparer in `src/eda/figures.py`:
 
 - [`README.md`](README.md) — Quick orientation.
 - [`SYNTAX.md`](SYNTAX.md) — Pandoc syntax reference for this manuscript.
-- [`../docs/rendering_pipeline.md`](../rendering_pipeline.md) — Manuscript → PDF flow.
-- [`../src/eda/figures.py`](../../src/eda/figures.py) — Figure-data preparers.
-- [`../scripts/eda_analysis.py`](../../scripts/eda_analysis.py) — Thin orchestrator that writes the figures.
+- [`../rendering_pipeline.md`](../rendering_pipeline.md) — Manuscript → PDF flow.
+- [`../../src/eda/figures.py`](../../src/eda/figures.py) — Figure-data preparers.
+- [`../../scripts/eda_analysis.py`](../../scripts/eda_analysis.py) — Thin orchestrator that writes the figures.
