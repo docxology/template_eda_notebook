@@ -24,7 +24,7 @@ what keeps that exploration reproducible, covered, and reusable.
 
 | Surface | Rule |
 | --- | --- |
-| `src/eda/` (domain) | Pure pandas/numpy data transforms — **no** plotting, no file I/O, **no** `infrastructure` imports |
+| `src/eda/` (domain) | CSV loading and pure pandas/numpy transforms. Plotting and generated-file writes belong in `scripts/`. Keep the domain free of `infrastructure` imports. |
 | `notebooks/` | Thin walkthrough; cells only call `src` functions (no `def`/`class` in cells) |
 | `scripts/` | Thin orchestrators; may import `infrastructure/` and `src/`; the only place matplotlib + file writes live |
 | Live counts | Link [`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md); **do not** hardcode measured test totals or coverage % |
