@@ -2,8 +2,7 @@
 
 ## Overview
 
-Technical guide for `projects/working/template_eda_notebook/docs/` — the
-operational rulebook for AI agents and developers working inside the
+Technical guide for the `docs/` directory of the standalone
 `template_eda_notebook` exemplar.
 
 ## File Inventory
@@ -32,12 +31,11 @@ project file. The most common errors are introducing mocks, putting analysis
 logic in notebook cells or scripts, and importing `infrastructure.*` into
 `src/eda/`.
 
-**Architecture isolation**: the EDA library in `src/eda/` is pure data logic —
-no plotting, no file I/O, and no `infrastructure.*` imports. `scripts/` is glue
-(plots + writes files); notebook cells only call the library. The dependency
-arrow is one-directional: `scripts/`/`notebooks/` → `src/`; `tests/` → `src/`.
-Nothing imports upward. The library purity is the load-bearing claim: `src/eda/`
-can be lifted into any Python environment with only numpy and pandas installed.
+**Architecture isolation.** The EDA library in `src/eda/` loads the input CSV
+and exposes pure data transforms and plot-ready data. Code in `scripts/` renders
+plots and writes generated artifacts. Notebook cells call the library.
+`scripts/`, `notebooks/`, and `tests/` depend on `src/`. The library depends on
+NumPy and pandas and stays free of `infrastructure.*` imports.
 
 **Zero-mock enforcement**: no `unittest.mock`, `MagicMock`, `@patch`, or
 `create_autospec` anywhere in `tests/`. Mock tests can pass even when the real
@@ -45,20 +43,21 @@ computation is wrong — they test call signatures, not results.
 
 ## Verification Commands
 
-```bash
-# Test suite passes + coverage >= 90%
-uv run pytest projects/working/template_eda_notebook/tests \
-    --cov=projects/working/template_eda_notebook/src --cov-fail-under=90 -q
+Use the [pinned quickstart](quickstart.md#register-the-checkout-and-run-the-tests)
+to register the standalone checkout at `projects/working/template_eda_notebook/`
+in the Template runner and run the suite with the 90% coverage gate.
 
+Run the policy checks from the EDA checkout root.
+
+```bash
 # No mocks in tests/
-grep -r "unittest.mock\|MagicMock\|@patch\|create_autospec" \
-    projects/working/template_eda_notebook/tests/ || echo "Clean"
+grep -r "unittest.mock\|MagicMock\|@patch\|create_autospec" tests/
 
 # src/ has no infrastructure imports
-grep -rnE "^(from|import) infrastructure" \
-    projects/working/template_eda_notebook/src/ \
-    || echo "Clean — the EDA library is infrastructure-free"
+grep -rnE "^(from|import) infrastructure" src/
 ```
+
+Each search should return no matches.
 
 ## REQUIRED vs AESTHETIC
 
@@ -92,4 +91,4 @@ misleads future contributors; it just means no pre-commit hook catches it.
 - [`../AGENTS.md`](../AGENTS.md) — Project-level documentation.
 - [`../pyproject.toml`](../pyproject.toml) — Coverage gate settings.
 - [`../tests/conftest.py`](../tests/conftest.py) — `sys.path` setup and `MPLBACKEND=Agg`.
-- [`../manuscript/AGENTS.md`](manuscript/AGENTS.md) — Manuscript directory rules.
+- [`manuscript/AGENTS.md`](manuscript/AGENTS.md) — Manuscript directory rules.
