@@ -99,12 +99,11 @@ the analysis, PDF, HTML, and slide decks from its current sources.
 
 ## Configuration
 
-`docs/manuscript/config.yaml` is the configuration source of truth (paper metadata,
-publication block, and the dataset schema); copy
-[`docs/manuscript/config.yaml.example`](docs/manuscript/config.yaml.example) to start a new
-project. The dataset column roles are also declared in code at
-`src/eda/dataset.py::DatasetSchema`. No absolute paths are hardcoded — the
-shipped CSV resolves relative to the project root.
+`docs/manuscript/config.yaml` controls paper metadata and rendering. Its
+`project_config.dataset` section documents the fixture. The loader uses the
+column roles in `DatasetSchema` and resolves the shipped CSV from the project
+root. To supply your own CSV and column mapping, see the [fork guide](docs/forking_guide.md).
+Start a new manuscript from the [example configuration](docs/manuscript/config.yaml.example).
 
 ## Key features
 

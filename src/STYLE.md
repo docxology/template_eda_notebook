@@ -22,9 +22,8 @@ def histogram_data(frame, column, bins=10):
     plt.savefig("hist.png")              # Side effect: file write
 ```
 
-Plotting, file I/O, and orchestration belong in `scripts/` (and notebook
-cells), not in `src/`. This is why every figure preparer returns a
-dataclass of numbers instead of a Matplotlib object.
+The dataset loader reads the input CSV. The library's figure preparers return
+dataclasses of numbers. Scripts and notebooks handle plotting and artifact writes.
 
 ## Type Hints
 
@@ -33,7 +32,7 @@ tabular inputs, `@dataclass(frozen=True)` for structured returns, and
 `str | Path | None` for optional path arguments.
 
 ```python
-def load_dataset(path: str | Path | None = None) -> pd.DataFrame: ...
+def load_dataset(path: str | Path | None = None, *, schema: DatasetSchema | None = None) -> pd.DataFrame: ...
 def summary_statistics(frame: pd.DataFrame, schema: DatasetSchema | None = None) -> list[ColumnSummary]: ...
 ```
 
