@@ -1,21 +1,23 @@
 # scripts/ — Analysis Scripts
 
-**Thin orchestrators.** These scripts contain no analysis logic: they import
-from `src/eda/`, plot the returned data with matplotlib, and write artifacts to
-`output/`. Plotting and file I/O live here, never in the library.
+The scripts use tested functions from `src/eda/`, plot the returned data with
+matplotlib, and write artifacts to `output/`. The library reads the input CSV.
 
 ## Quick Start
 
+From the pinned Template runner root, set `project` as shown in the
+[registration steps](../docs/quickstart.md#register-the-checkout-and-run-the-tests).
+
 ```bash
 # Run the EDA analysis pipeline
-uv run python scripts/eda_analysis.py
+uv run --no-sync python "$project/scripts/eda_analysis.py"
 
 # Regenerate the deterministic dataset sibling
-uv run python scripts/generate_measurements_data.py
+uv run --no-sync python "$project/scripts/generate_measurements_data.py"
 
 # View generated outputs
-ls -la ../output/figures/
-cat ../output/data/summary_statistics.csv
+ls -la "$project/output/figures/"
+cat "$project/output/data/summary_statistics.csv"
 ```
 
 ## Scripts

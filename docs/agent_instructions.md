@@ -49,8 +49,8 @@ If coverage drops, fix the gap — do not delete tests to make the number work.
 
 ## Rule 3: The Thin Orchestrator Boundary
 
-**`src/eda/*.py`** contains pure data transforms: no plotting, no file I/O, no
-`infrastructure.*` imports.
+**`src/eda/*.py`** contains the CSV loader and pure data transforms. Keep it
+independent of `infrastructure.*`.
 
 **`scripts/eda_analysis.py`** and **notebook cells** coordinate: they call `src`
 functions, plot the returned data, and write files.

@@ -2,12 +2,12 @@
 
 The [walkthrough](../notebooks/eda_walkthrough.ipynb) loads the committed,
 synthetic [measurements CSV](../data/measurements.csv), reports incomplete cells,
-and calls the EDA library for complete-case summaries and correlations. From the
-EDA project directory, open the notebook with a Python kernel that has the project
-dependencies. For example:
+and calls the EDA library for complete-case summaries and correlations. The
+standalone checkout selects Python 3.15. Run these commands from the EDA checkout
+root. The notebook launch adds JupyterLab to its temporary environment.
 
 ```sh
-uv sync --locked --extra dev
+uv sync --locked --python 3.15 --extra dev
 MPLBACKEND=module://matplotlib_inline.backend_inline uv run --with jupyterlab jupyter lab notebooks/eda_walkthrough.ipynb
 ```
 
@@ -25,7 +25,7 @@ Set `EDA_CHECKOUT` to the absolute path of a clean checkout.
 git clone https://github.com/docxology/template.git eda-template-runner
 cd eda-template-runner
 git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
-uv sync --locked
+uv sync --locked --python 3.14
 project=projects/working/template_eda_notebook
 mkdir -p projects/working
 git -C "$EDA_CHECKOUT" worktree add --detach "$PWD/$project" HEAD
@@ -69,8 +69,8 @@ the [pinned runner's TeX packages](https://github.com/docxology/template/blob/87
 Run both stages from the runner root:
 
 ```sh
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/template_eda_notebook
-uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/template_eda_notebook
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project "${project#projects/}"
+uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "${project#projects/}"
 ```
 
 The [configuration](manuscript/config.yaml) controls publication metadata and render

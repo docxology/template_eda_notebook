@@ -11,8 +11,8 @@ is **standalone**: it imports only `numpy` and `pandas` and never imports
 
 ## Key Concepts
 
-- **Pure data transforms**: every function in `src/eda/` takes a DataFrame (or
-  array) in and returns data out. No plotting, no file I/O, no global state.
+- **Data reads and transforms**: the loader reads CSV input. The analytical
+  functions return data, and the scripts plot and write artifacts.
 - **Notebook -> tested src extraction**: the moment a computation matters, it
   moves out of a notebook cell into `src/eda/` with a test first (TDD).
 - **Zero-mock testability**: functions are exercised against the shipped CSV
@@ -46,9 +46,9 @@ flowchart LR
 
 Manuscript and publication metadata are read from `docs/manuscript/config.yaml`
 (the configuration single source of truth). The EDA library itself is
-parameter-light: the dataset schema is declared in `src/eda/dataset.py`
-(`DatasetSchema`) and the shipped CSV path resolves relative to the project
-root — never a hardcoded absolute path.
+independent of that configuration. Dataset roles live in `DatasetSchema`, and
+`load_dataset(path=..., schema=...)` accepts explicit inputs. The shipped CSV
+path resolves relative to the project root.
 
 ## Infrastructure Integration (boundary / contract)
 
