@@ -81,6 +81,20 @@ class TestLoadDataset:
         assert len(frame) == 2
         assert frame["height_cm"].tolist() == [180.0, 160.0]
 
+    def test_explicit_schema_coerces_configured_columns(self, tmp_path):
+        csv = tmp_path / "fork.csv"
+        csv.write_text(
+            "sample_id,cohort,response,comment\nA,alpha,1.5,12\nB,beta,invalid,keep\n",
+            encoding="utf-8",
+        )
+        schema = DatasetSchema(id_column="sample_id", group_column="cohort", numeric_columns=("response",))
+
+        frame = load_dataset(csv, schema=schema)
+
+        assert frame.loc[0, "response"] == 1.5
+        assert pd.isna(frame.loc[1, "response"])
+        assert frame["comment"].tolist() == ["12", "keep"]
+
     def test_garbage_numeric_coerced_to_nan(self, tmp_path):
         csv = tmp_path / "messy.csv"
         csv.write_text(

@@ -45,12 +45,17 @@ def default_dataset_path() -> Path:
     return _DEFAULT_DATASET
 
 
-def load_dataset(path: str | Path | None = None) -> pd.DataFrame:
-    """Load the measurements dataset from CSV.
+def load_dataset(
+    path: str | Path | None = None,
+    *,
+    schema: DatasetSchema | None = None,
+) -> pd.DataFrame:
+    """Load a CSV with the numeric columns defined by its schema.
 
     Args:
         path: Optional CSV path. Defaults to the shipped fixture
             (``data/measurements.csv``).
+        schema: Optional column roles. Defaults to the measurements schema.
 
     Returns:
         A DataFrame with the raw columns; numeric columns may contain ``NaN``
@@ -63,7 +68,7 @@ def load_dataset(path: str | Path | None = None) -> pd.DataFrame:
     if not csv_path.exists():
         raise FileNotFoundError(f"dataset CSV not found: {csv_path}")
     frame = pd.read_csv(csv_path)
-    schema = DatasetSchema()
+    schema = schema or DatasetSchema()
     for column in schema.numeric_columns:
         if column in frame.columns:
             # ``errors='coerce'`` turns blank/garbage cells into NaN rather than

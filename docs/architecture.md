@@ -10,7 +10,7 @@ logic trapped in a script, and mocks appearing in tests.
 
 | Layer | Primary Files | Public API | Invariants | Testability |
 |---|---|---|---|---|
-| **`src/` — EDA Library** | `src/eda/dataset.py`, `src/eda/cleaning.py`, `src/eda/statistics.py`, `src/eda/correlation.py`, `src/eda/figures.py` | Re-exported from `src/__init__.py` (`load_dataset`, `summary_statistics`, …) | Pure data transforms; no plotting, no file I/O, no `infrastructure.*` imports | Direct unit tests against the shipped CSV / real frames |
+| **`src/` — EDA Library** | `src/eda/dataset.py`, `src/eda/cleaning.py`, `src/eda/statistics.py`, `src/eda/correlation.py`, `src/eda/figures.py` | Re-exported from `src/__init__.py` (`load_dataset`, `summary_statistics`, …) | CSV reading and pure data transforms, independent of the rendering infrastructure | Direct unit tests against the shipped CSV / real frames |
 | **`notebooks/` — Walkthrough** | `notebooks/eda_walkthrough.ipynb` | none (entry point) | Cells only call `src` functions; no `def`/`class` in cells | Structurally checked by `test_notebook.py` |
 | **`scripts/` — Orchestrators** | `scripts/eda_analysis.py` | `run_eda()` + `main()` | All matplotlib + file writes live here; no analysis math | `test_eda_analysis_script.py` runs it against a temp root |
 | **`infrastructure/` — Cross-Cutting** | `infrastructure/rendering/`, `infrastructure/core/`, `infrastructure/validation/` | PDF rendering, logging, output validation | Generic reusable behavior only | Covered by the separate `tests/infra_tests/` suite |
