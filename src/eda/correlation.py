@@ -7,6 +7,8 @@ EDA pass produces.
 
 from __future__ import annotations
 
+from math import isfinite
+
 import pandas as pd
 
 from .dataset import DatasetSchema, numeric_columns
@@ -38,7 +40,8 @@ def strongest_pairs(
     """Return the ``top_n`` most strongly correlated distinct column pairs.
 
     Ranking is by absolute correlation; the sign is preserved in the returned
-    value. Each unordered pair appears once.
+    value. Undefined correlations are omitted, so fewer than top_n pairs may
+    be returned. Each unordered pair appears once.
 
     Args:
         matrix: A square correlation matrix (e.g. from :func:`correlation_matrix`).
@@ -57,6 +60,8 @@ def strongest_pairs(
     pairs: list[tuple[str, str, float]] = []
     for i, col_a in enumerate(columns):
         for col_b in columns[i + 1 :]:
-            pairs.append((col_a, col_b, float(matrix.loc[col_a, col_b])))
+            value = float(matrix.loc[col_a, col_b])
+            if isfinite(value):
+                pairs.append((col_a, col_b, value))
     pairs.sort(key=lambda item: abs(item[2]), reverse=True)
     return pairs[:top_n]
