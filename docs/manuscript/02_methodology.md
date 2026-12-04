@@ -38,10 +38,10 @@ the categorical column, sorted by group name for deterministic output.
 
 `src/eda/correlation.py::correlation_matrix()` returns the Pearson correlation
 matrix of the numeric columns [@tukey1977eda]. The companion
-`strongest_pairs(matrix, top_n)` ranks the distinct off-diagonal feature pairs
-by absolute correlation while preserving sign — usually the single most useful
-artifact of a first pass, because it points directly at the relationships worth
-investigating. Each unordered pair appears exactly once.
+`strongest_pairs(matrix, top_n)` ranks off-diagonal feature pairs by absolute
+correlation while preserving sign. It considers each unordered pair once and
+omits undefined correlations, such as those involving a constant feature. The
+result contains up to `top_n` pairs.
 
 ## Figure-data preparers
 
