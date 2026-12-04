@@ -84,6 +84,12 @@ class TestStrongestPairs:
         seen = {frozenset((a, b)) for a, b, _ in pairs}
         assert len(seen) == 3
 
+    def test_constant_column_has_no_ranked_pairs(self):
+        frame = pd.DataFrame({"constant": [9, 9, 9], "x": [1, 2, 3], "y": [2, 4, 6]})
+        for columns in (["constant", "x", "y"], ["x", "y", "constant"]):
+            assert strongest_pairs(frame[columns].corr()) == [("x", "y", pytest.approx(1))]
+        assert strongest_pairs(frame.assign(x=0, y=0).corr()) == []
+
     def test_top_n_zero_returns_empty(self):
         cleaned, _ = clean_dataset(load_dataset())
         matrix = correlation_matrix(cleaned)
