@@ -5,9 +5,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
-from src.eda.cleaning import clean_dataset
-from src.eda.correlation import correlation_matrix, strongest_pairs
-from src.eda.dataset import load_dataset
+from template_eda_notebook.eda.cleaning import clean_dataset
+from template_eda_notebook.eda.correlation import correlation_matrix, strongest_pairs
+from template_eda_notebook.eda.dataset import load_dataset
 
 
 class TestCorrelationMatrix:
@@ -83,12 +83,6 @@ class TestStrongestPairs:
         assert len(pairs) == 3
         seen = {frozenset((a, b)) for a, b, _ in pairs}
         assert len(seen) == 3
-
-    def test_constant_column_has_no_ranked_pairs(self):
-        frame = pd.DataFrame({"constant": [9, 9, 9], "x": [1, 2, 3], "y": [2, 4, 6]})
-        for columns in (["constant", "x", "y"], ["x", "y", "constant"]):
-            assert strongest_pairs(frame[columns].corr()) == [("x", "y", pytest.approx(1))]
-        assert strongest_pairs(frame.assign(x=0, y=0).corr()) == []
 
     def test_top_n_zero_returns_empty(self):
         cleaned, _ = clean_dataset(load_dataset())

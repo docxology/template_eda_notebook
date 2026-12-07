@@ -1,7 +1,7 @@
 # Output Directory Conventions
 
 The project-relative `output/` directory
-(`projects/working/template_eda_notebook/output/`) holds all generated
+(`projects/templates/template_eda_notebook/output/`) holds all generated
 artifacts from the analysis pipeline. This document describes its structure,
 regeneration process, and version-control policy.
 
@@ -13,9 +13,9 @@ or corrupted, re-run the appropriate step to recreate it.
 
 **Key principle:** the source of truth for all outputs is the combination of:
 - `data/measurements.csv` (the shipped dataset)
-- `src/eda/*.py` (pure data logic)
+- `src/template_eda_notebook/eda/*.py` (pure data logic)
 - `scripts/eda_analysis.py` (orchestration: plotting + writing)
-- `docs/manuscript/config.yaml` (paper/publication metadata)
+- `manuscript/config.yaml` (paper/publication metadata)
 
 ## Directory Structure
 
@@ -39,28 +39,27 @@ flowchart TB
 
 ## Regeneration Sequence
 
-Run the commands below from the pinned Template checkout root with the project
-registered as `working/template_eda_notebook`. For a fresh run, use a disposable
-checkout and keep the tracked publication snapshot separately, as described in
-the [quickstart](quickstart.md).
-
-1. **Run the analysis** — generates figures and the summary CSV.
+1. **Clean (optional)**: delete the entire `output/` directory to start fresh.
    ```bash
-   uv run python projects/working/template_eda_notebook/scripts/eda_analysis.py
+   rm -rf projects/templates/template_eda_notebook/output/
+   ```
+
+2. **Run the analysis** — generates figures and the summary CSV.
+   ```bash
+   uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
    ```
    **Outputs**: `figures/`, `data/summary_statistics.csv`
 
-2. **Render PDF** — converts the manuscript to PDF via Pandoc/LaTeX.
+3. **Render PDF** — converts the manuscript to PDF via Pandoc/LaTeX.
    ```bash
-   uv run python scripts/pipeline/stage_03_render.py --project working/template_eda_notebook
+   uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
    ```
    **Outputs**: `pdf/`, `web/`
 
-3. **Validate and copy final deliverables** — writes the copy under
-   `output/working/template_eda_notebook/` in the Template checkout.
+4. **Copy final deliverables** — copies PDF and figures to the repo-level output
+   tree (used by CI).
    ```bash
-   uv run python scripts/pipeline/stage_04_validate.py --project working/template_eda_notebook
-   uv run python scripts/pipeline/stage_05_copy.py --project working/template_eda_notebook
+   uv run python scripts/pipeline/stage_05_copy.py --project templates/template_eda_notebook
    ```
 
 ## Version-Control Policy
@@ -70,7 +69,7 @@ the [quickstart](quickstart.md).
 - **When adding a new output file** (e.g. a new figure):
   1. Document it in [`output_inventory.md`](output_inventory.md) with its
      producer and stage.
-  2. Plot it in `scripts/eda_analysis.py` from a tested `src/eda/figures.py`
+  2. Plot it in `scripts/eda_analysis.py` from a tested `src/template_eda_notebook/eda/figures.py`
      preparer.
   3. Reference it from the manuscript with a `{#fig:label}`.
 
@@ -84,7 +83,7 @@ the [quickstart](quickstart.md).
 
 ## See Also
 
-- [`docs/manuscript/AGENTS.md`](manuscript/AGENTS.md) — Manuscript modification protocol and figure protocol.
+- [`manuscript/AGENTS.md`](../manuscript/AGENTS.md) — Manuscript modification protocol and figure protocol.
 - [`rendering_pipeline.md`](rendering_pipeline.md) — Full pipeline description.
 - [`syntax_guide.md`](syntax_guide.md) — Figure references.
 - [`output_inventory.md`](output_inventory.md) — Producer/stage table.

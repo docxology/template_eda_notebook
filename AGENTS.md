@@ -24,22 +24,23 @@ what keeps that exploration reproducible, covered, and reusable.
 
 | Surface | Rule |
 | --- | --- |
-| `src/eda/` (domain) | CSV loading and pure pandas/numpy transforms. Plotting and generated-file writes belong in `scripts/`. Keep the domain free of `infrastructure` imports. |
+| `src/template_eda_notebook/eda/` (domain) | Pure pandas/numpy data transforms — **no** plotting, no file I/O, **no** `infrastructure` imports |
+| `src/template_eda_notebook/notebook_execution.py` (runtime) | NBClient execution with frozen admitted inputs, private selected-interpreter cache and pre-import executed-code audit; finite deadlines; the exact declared Layer1 runtime adapter exception |
 | `notebooks/` | Thin walkthrough; cells only call `src` functions (no `def`/`class` in cells) |
-| `scripts/` | Thin orchestrators; may import `infrastructure/` and `src/`; the only place matplotlib + file writes live |
+| `scripts/` | Thin orchestrators; may import `infrastructure/` and the unique source package; the notebook guardian and package worker live in `notebook_execution.py` |
 | Live counts | Link [`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md); **do not** hardcode measured test totals or coverage % |
 
 The boundary is enforced by `check_project_src_infrastructure_boundary` via
 `scripts/audit/check_template_drift.py --strict` and
-[`docs/manuscript/layer_contract.yaml`](docs/manuscript/layer_contract.yaml).
+[`manuscript/layer_contract.yaml`](manuscript/layer_contract.yaml).
 
 ## Configuration as the source of truth
 
-`docs/manuscript/config.yaml` is the configuration single source of truth for paper
+`manuscript/config.yaml` is the configuration single source of truth for paper
 title, authors, keywords, version, and publication metadata; it is mirrored by a
-sanitized [`docs/manuscript/config.yaml.example`](docs/manuscript/config.yaml.example) with
+sanitized [`manuscript/config.yaml.example`](manuscript/config.yaml.example) with
 the same top-level sections. The dataset schema (which columns are numeric) is
-declared in `src/eda/dataset.py::DatasetSchema`. No absolute paths are hardcoded
+declared in `src/template_eda_notebook/eda/dataset.py::DatasetSchema`. No absolute paths are hardcoded
 in code — the shipped CSV (`data/measurements.csv`) resolves relative to the
 project root.
 
@@ -47,23 +48,46 @@ project root.
 
 - **Deterministic dataset**: a shipped CSV fixture with a designed correlation
   structure and a handful of missing cells, so every statistic is reproducible.
-- **Tested EDA library** (`src/eda/`): `load_dataset`, `clean_dataset`,
+- **Tested EDA library** (`src/template_eda_notebook/eda/`): `load_dataset`, `clean_dataset`,
   `normalize_numeric`, `summary_statistics`, `group_means`,
   `correlation_matrix`, `strongest_pairs`, and figure-data preparers.
 - **Notebook -> tested src extraction**: the workflow this template teaches —
-  when a cell grows beyond a one-line call, extract it into `src/eda/` with a
+  when a cell grows beyond a one-line call, extract it into `src/template_eda_notebook/eda/` with a
   test first (TDD).
 - **Thin analysis script**: [`scripts/eda_analysis.py`](scripts/eda_analysis.py)
   runs the EDA headless (`MPLBACKEND=Agg`), writes figures + a summary CSV to
   `output/`, writes a fail-closed `output/figures/figure_registry.json`, and
   prints output paths for manifest collection.
 
-## Standalone analysis and tests
+## Run via the template monorepo
 
-Use the [quick start](docs/quickstart.md) to register this checkout with the
-pinned Template runner. The runner executes the registered project's
-`scripts/eda_analysis.py` and tests. To focus on the correlation tests, add
-`-k TestCorrelationMatrix` to the documented pytest command.
+```bash
+# From the repository root — run the analysis pipeline (thin orchestrator)
+uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
+# Writes output/figures/*.png, output/figures/figure_registry.json,
+# and output/data/summary_statistics.csv
+
+# Open the walkthrough notebook (calls the same tested src functions)
+#   notebooks/eda_walkthrough.ipynb
+```
+
+## Testing
+
+```bash
+# Run project tests with the 90% coverage gate (configuration source of truth: pyproject.toml)
+uv run pytest projects/templates/template_eda_notebook/tests \
+    -c projects/templates/template_eda_notebook/pyproject.toml \
+    --cov=projects/templates/template_eda_notebook/src --cov-branch \
+    --cov-config=projects/templates/template_eda_notebook/pyproject.toml \
+    --cov-fail-under=90
+
+# Single class
+uv run pytest projects/templates/template_eda_notebook/tests -k "TestCorrelationMatrix"
+```
+
+Live test count and achieved coverage:
+[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md) — do not copy
+the numbers here.
 
 ## Advisory research overlays (validation inputs, not autonomous agents)
 
@@ -97,6 +121,6 @@ quick reference commands, and pitfalls.
 
 - [Root projects AGENTS.md](https://github.com/docxology/template/blob/main/projects/AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.
 - [Publishing guide](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md) · [Publishing module reference](https://github.com/docxology/template/blob/main/infrastructure/publishing/README.md) · [Zenodo DOI strategy](https://github.com/docxology/template/blob/main/docs/guides/zenodo-doi-strategy.md) · [Archival targets](https://github.com/docxology/template/blob/main/docs/maintenance/archival-targets.md).
-- [`docs/manuscript/SYNTAX.md`](docs/manuscript/SYNTAX.md) — Pandoc citation/cross-reference syntax.
-- [`src/AGENTS.md`](src/AGENTS.md) — EDA library API reference.
-- [`TODO.md`](docs/TODO.md) — template-status gaps and improvement ladder.
+- [`manuscript/SYNTAX.md`](manuscript/SYNTAX.md) — Pandoc citation/cross-reference syntax.
+- [`src/AGENTS.md`](src/template_eda_notebook/AGENTS.md) — EDA library API reference.
+- [`TODO.md`](TODO.md) — template-status gaps and improvement ladder.

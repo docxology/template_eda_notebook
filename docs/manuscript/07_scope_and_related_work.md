@@ -3,13 +3,13 @@
 This section situates the exemplar and states explicit boundaries. The goal is
 not to compete with comprehensive treatments of exploratory data analysis
 [@tukey1977eda] or statistical graphics [@wilkinson2005grammar], but to show how
-a minimal, test-backed EDA story fits the template's reproducibility and
+a minimal, test-backed EDA story fits the template’s reproducibility and
 rendering stack [@peng2011reproducible].
 
 ## Exploratory data analysis
 
 The practice of examining a dataset before formal modelling — looking at
-distributions, missingness, and relationships — traces to Tukey's foundational
+distributions, missingness, and relationships — traces to Tukey’s foundational
 work [@tukey1977eda] and is supported in modern practice by the pandas data
 analysis toolkit [@mckinney2010pandas] and the broader scientific-Python
 stack [@harris2020numpy]. The present manuscript restricts attention to a
@@ -28,7 +28,7 @@ statistical machinery.
 ## What this project proves about the template
 
 The analytical steps here are standard. The **non-standard** contribution is
-procedural: the same tested functions in `src/eda/` back the interactive
+procedural: the same tested functions in `src/template_eda_notebook/eda/` back the interactive
 notebook, the headless analysis script, and this manuscript, so the figures and
 the summary table always refer to the same code. That pattern is what downstream
 projects should copy — whether the domain is survey data, sensor logs, or
