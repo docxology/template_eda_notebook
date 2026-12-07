@@ -1,5 +1,7 @@
 # EDA Notebook — Exploratory Data Analysis Exemplar
 
+**Publication:** EDA Notebook — Exploratory Data Analysis Exemplar — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.21086292](https://doi.org/10.5281/zenodo.21086292) · [Cite this work](CITATION.cff)
+
 A computational-notebook exemplar: an interactive walkthrough notebook
 ([`notebooks/eda_walkthrough.ipynb`](notebooks/eda_walkthrough.ipynb)) that
 imports a small, fully-tested EDA library instead of carrying logic in its
