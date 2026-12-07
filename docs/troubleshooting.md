@@ -3,33 +3,30 @@
 Symptom-driven recipes for the most common breakage modes when running this
 project.
 
-## Edited `data/measurements.csv` or `docs/manuscript/config.yaml` but the figures/PDF didn't change
+## Edited `data/measurements.csv` or `manuscript/config.yaml` but the figures/PDF didn't change
 
 **Cause.** The analysis stage was skipped, or only the render stage ran (it does
 not re-execute `eda_analysis.py`).
 
-**Fix.** Run analysis first, then render from the pinned runner root with
-`project` set as in the [quickstart](quickstart.md). The dataset section in the
-manuscript configuration documents the input. The notebook and analysis code
-select the CSV and its schema.
+**Fix.** Run analysis first, then render:
 
 ```bash
-uv run --no-sync python "$project/scripts/eda_analysis.py"
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project "${project#projects/}"
+uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
 ```
 
 Or re-run the full pipeline:
 
 ```bash
-uv run --no-sync python scripts/runner/execute_pipeline.py --project "${project#projects/}" --mode core
+uv run python scripts/runner/execute_pipeline.py --project templates/template_eda_notebook --mode core
 ```
 
 ## `FileNotFoundError: dataset CSV not found`
 
 **Cause.** `data/measurements.csv` is missing or was renamed.
 
-**Fix.** Restore the shipped CSV for the default analysis. To load a different
-CSV in a fork, supply the path and schema as shown in the [fork guide](forking_guide.md#1-open-a-csv-with-your-column-names).
+**Fix.** Restore the shipped CSV, or pass an explicit path to `load_dataset(path=...)`
+and update `src/template_eda_notebook/eda/dataset.py::DatasetSchema` to match its columns.
 
 ## `Figure ???` in the rendered PDF
 
@@ -38,9 +35,9 @@ CSV in a fork, supply the path and schema as shown in the [fork guide](forking_g
 
 **Fix.**
 
-1. Verify `docs/manuscript/03_results.md` contains the image with the correct anchor:
+1. Verify `manuscript/03_results.md` contains the image with the correct anchor:
    ```markdown
-   ![Caption.](../../output/figures/correlation_heatmap.png){#fig:correlation_heatmap}
+   ![Caption.](../output/figures/correlation_heatmap.png){#fig:correlation_heatmap}
    ```
 2. Verify the prose reference uses the same label: `See [@fig:correlation_heatmap].`
 3. Re-run the analysis and render stages.
@@ -51,12 +48,12 @@ CSV in a fork, supply the path and schema as shown in the [fork guide](forking_g
 
 1. Re-run with the full traceback visible:
    ```bash
-   uv run --no-sync python "$project/scripts/eda_analysis.py" 2>&1 | tee /tmp/analysis.log
+   uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py 2>&1 | tee /tmp/analysis.log
    ```
 2. Check the output directory exists and is writable.
-3. Validate `docs/manuscript/config.yaml`:
+3. Validate `manuscript/config.yaml`:
    ```bash
-   uv run --no-sync python -c 'import sys, yaml; yaml.safe_load(open(sys.argv[1]))' "$project/docs/manuscript/config.yaml"
+   uv run python -c "import yaml; yaml.safe_load(open('projects/templates/template_eda_notebook/manuscript/config.yaml'))"
    ```
 
 ## `output/figures/` is empty after running the script
@@ -69,8 +66,13 @@ first `import matplotlib.pyplot`, and run with `uv run` from the repository root
 
 ## `uv` command not found
 
-Use the checksum-verified installer or install uv through Homebrew on macOS.
-[Installation instructions](https://github.com/docxology/template/blob/main/docs/operational/build/dependency-management.md#installing-uv)
+**Fix.** Install `uv` via the canonical installer (the repo invariant — see root
+`AGENTS.md` — is `uv`-only; never bootstrap `uv` through `pip`):
+
+```bash
+Follow the [checksum-verified uv installation instructions](https://github.com/docxology/template/blob/main/docs/operational/build/dependency-management.md#installing-uv),
+or install it with Homebrew on macOS.
+```
 
 ## Coverage gate fails (under 90%)
 
@@ -78,19 +80,43 @@ Use the checksum-verified installer or install uv through Homebrew on macOS.
 
 1. Find which lines are uncovered:
    ```bash
-   uv run --no-sync python -m pytest "$project/tests" \
-       --cov="$project/src" --cov-report=term-missing -v
+   uv run pytest projects/templates/template_eda_notebook/tests \
+       --cov=projects/templates/template_eda_notebook/src --cov-report=term-missing -v
    ```
 2. Add tests covering the missing branches.
 3. Re-run until coverage ≥ 90% and all tests pass.
 
 ## `test_notebook.py` fails
 
-**Cause.** A notebook cell imports a name not exported by `src.__all__`, or a
+**Cause.** A notebook cell imports a name not exported by `template_eda_notebook.__all__`, or a
 cell defines its own `def`/`class`.
 
-**Fix.** Export the name from `src/__init__.py`, or move the cell's logic into a
-tested `src/eda/` function and call it from the cell.
+**Fix.** Export the name from `src/template_eda_notebook/__init__.py`, or move the cell's logic into a
+tested `src/template_eda_notebook/eda/` function and call it from the cell.
+
+## PDF Rendering fails: `mmdc` could not find Chrome
+
+**Symptom:** the pipeline reaches **PDF Rendering** and fails even though tests,
+analysis, and per-section slide PDFs passed, with an error like:
+
+```
+mmdc failed for inline_mermaid_0001_...: Could not find Chrome (ver. ...).
+```
+
+**Cause:** a section (or doc diagram) embeds a ```mermaid``` block; the
+combined-PDF render shells out to `mmdc`, which needs a pinned
+`chrome-headless-shell` in the Puppeteer cache. Slide PDFs do not invoke `mmdc`,
+so they still succeed — that asymmetry is the tell.
+
+**Fix:**
+
+```bash
+npx --yes puppeteer browsers install chrome-headless-shell
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
+```
+
+CI provisions it; a fresh clone does not. See
+[rendering_pipeline.md](rendering_pipeline.md#prerequisite-mermaid-diagrams-need-chrome-headless-shell).
 
 ## Tests report PASSED but ran 0 tests / 0.0% coverage
 
@@ -105,18 +131,18 @@ with zero collected tests is not a pass.**
 AND coverage ≥ 90%:
 
 ```bash
-uv run --no-sync python -m pytest "$project/tests" \
-  --cov="$project/src" --cov-fail-under=90
+uv run pytest projects/templates/template_eda_notebook/tests \
+  --cov=projects/templates/template_eda_notebook/src --cov-fail-under=90
 ```
 
-## YAML parse error in `docs/manuscript/config.yaml`
+## YAML parse error in `manuscript/config.yaml`
 
 **Common mistakes:** tabs instead of spaces, trailing commas, unclosed quotes.
 
 **Fix.** Validate before running:
 
 ```bash
-uv run --no-sync python -c 'import sys, yaml; yaml.safe_load(open(sys.argv[1]))' "$project/docs/manuscript/config.yaml"
+uv run python -c "import yaml; yaml.safe_load(open('projects/templates/template_eda_notebook/manuscript/config.yaml'))"
 ```
 
 ## See also

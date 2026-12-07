@@ -2,23 +2,21 @@
 
 The manuscript for the exploratory-data-analysis exemplar. It describes the EDA
 workflow in prose and references the figures and summary table produced by the
-thin analysis script — every claim traces to a tested function in `src/eda/`.
+thin analysis script — every claim traces to a tested function in `src/template_eda_notebook/eda/`.
 
 ## Manuscript Structure
 
-The `docs/manuscript/` directory contains the raw markdown the renderer
+The `manuscript/` directory contains the raw markdown the renderer
 (`infrastructure/rendering/pdf_renderer.py`) transforms into the final PDF:
 
-- [`00_abstract.md`](00_abstract.md) — Abstract — the EDA archetype and the headline finding.
-- [`01_introduction.md`](01_introduction.md) — Why EDA; the notebook -> tested src extraction idea.
-- [`02_methodology.md`](02_methodology.md) — Dataset, cleaning, statistics, correlation, figure data.
-- [`03_results.md`](03_results.md) — The EDA figures and the summary-statistics table.
-- [`04_conclusion.md`](04_conclusion.md) — What the workflow guarantees.
-- [`05_experimental_setup.md`](05_experimental_setup.md) — Dataset schema, environment, reproduction commands.
-- [`06_reproducibility.md`](06_reproducibility.md) — Artifact inventory and regeneration commands.
-- [`07_scope_and_related_work.md`](07_scope_and_related_work.md) — Scope limits and related EDA literature.
-
-- [References](99_references.md) and [bibliography](references.bib)
+- `00_abstract.md`: Abstract — the EDA archetype and the headline finding.
+- `01_introduction.md`: Why EDA; the notebook -> tested src extraction idea.
+- `02_methodology.md`: Dataset, cleaning, statistics, correlation, figure data.
+- `03_results.md`: The EDA figures and the summary-statistics table.
+- `04_conclusion.md`: What the workflow guarantees.
+- `05_experimental_setup.md`: Dataset schema, environment, reproduction commands.
+- `06_reproducibility.md`: Artifact inventory and regeneration commands.
+- `07_scope_and_related_work.md`: Scope limits and related EDA literature.
 
 ## Architecture
 
@@ -28,8 +26,8 @@ graph TD
     classDef infra fill:#f5f5f5,stroke:#333,stroke-width:2px;
 
     Script["scripts/eda_analysis.py"]:::project
-    Lib["src/eda/*"]:::project
-    Manuscript["docs/manuscript/*.md"]:::project
+    Lib["src/template_eda_notebook/eda/*"]:::project
+    Manuscript["manuscript/*.md"]:::project
     Rendering["infrastructure.rendering"]:::infra
 
     Script -->|calls| Lib
@@ -39,9 +37,13 @@ graph TD
     Rendering -->|produces| PDF["output/.../pdf/...combined.pdf"]:::project
 ```
 
-## Build
+## Quick Start
 
-Use the [pinned quickstart](../quickstart.md) to generate the figures and render the paper.
+```bash
+# From repository root
+uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
+```
 
 ## AI Agent Directives
 
@@ -52,5 +54,5 @@ figure protocol.
 ## See also
 
 - [`SYNTAX.md`](SYNTAX.md) — Pandoc citation / cross-reference conventions.
-- [`docs/guides/manuscript-semantics.md`](https://github.com/docxology/template/blob/main/docs/guides/manuscript-semantics.md) — Repository-wide manuscript semantics.
-- [`projects/AGENTS.md`](https://github.com/docxology/template/blob/main/projects/AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.
+- [`../../../docs/guides/manuscript-semantics.md`](../../../../docs/guides/manuscript-semantics.md) — Repository-wide manuscript semantics.
+- [`../../../AGENTS.md`](../../../AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.

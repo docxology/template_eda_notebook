@@ -5,7 +5,7 @@ Code style and design conventions for `src/` modules in the
 
 ## Pure, Side-Effect-Free Functions
 
-All functions in `src/eda/` must be **side-effect-free**: they take a
+All functions in `src/template_eda_notebook/eda/` must be **side-effect-free**: they take a
 DataFrame (or array) in and return data out. They never plot, never print,
 and never write files.
 
@@ -16,14 +16,16 @@ def histogram_data(frame: pd.DataFrame, column: str, bins: int = 10) -> Histogra
     counts, edges = np.histogram(values, bins=bins)
     return HistogramFigureData(column, [int(c) for c in counts], [float(e) for e in edges])
 
+
 # ❌ WRONG: draws a figure and writes a file from inside src/
 def histogram_data(frame, column, bins=10):
-    plt.hist(frame[column])              # Side effect: plotting
-    plt.savefig("hist.png")              # Side effect: file write
+    plt.hist(frame[column])  # Side effect: plotting
+    plt.savefig("hist.png")  # Side effect: file write
 ```
 
-The dataset loader reads the input CSV. The library's figure preparers return
-dataclasses of numbers. Scripts and notebooks handle plotting and artifact writes.
+Plotting, file I/O, and orchestration belong in `scripts/` (and notebook
+cells), not in `src/`. This is why every figure preparer returns a
+dataclass of numbers instead of a Matplotlib object.
 
 ## Type Hints
 
@@ -32,7 +34,7 @@ tabular inputs, `@dataclass(frozen=True)` for structured returns, and
 `str | Path | None` for optional path arguments.
 
 ```python
-def load_dataset(path: str | Path | None = None, *, schema: DatasetSchema | None = None) -> pd.DataFrame: ...
+def load_dataset(path: str | Path | None = None) -> pd.DataFrame: ...
 def summary_statistics(frame: pd.DataFrame, schema: DatasetSchema | None = None) -> list[ColumnSummary]: ...
 ```
 
@@ -86,9 +88,9 @@ frame[column] = pd.to_numeric(frame[column], errors="coerce")
 
 ## Module Exports
 
-`src/__init__.py` re-exports the public API from the `src.eda` subpackage,
-so callers can write `from src import load_dataset`. The export set is kept
-in sync with `src/__init__.py` — drift is caught by
+`src/template_eda_notebook/__init__.py` re-exports the public API from the `template_eda_notebook.eda` subpackage,
+so callers can write `from template_eda_notebook import load_dataset`. The export set is kept
+in sync with `src/template_eda_notebook/__init__.py` — drift is caught by
 `scripts/audit/check_template_drift.py`'s `__all___doc_drift` rule:
 
 ```python
@@ -121,16 +123,17 @@ __all__ = [
     "correlation_heatmap_data",
     "group_count_data",
     "eda_figure_spec",
+    "eda_figure_specs_for_data",
 ]
 ```
 
-`src/project_paths.py` exposes path helpers (`project_output_dirs`,
+`src/template_eda_notebook/project_paths.py` exposes path helpers (`project_output_dirs`,
 `resolve_project_root`) used by the thin analysis script; they are
 orchestration plumbing, not part of the EDA data API, so they are
 intentionally NOT in `__init__.py.__all__`.
 
 ## See Also
 
-- [AGENTS.md](AGENTS.md) — API reference and infrastructure integration.
+- [AGENTS.md](template_eda_notebook/AGENTS.md) — API reference and infrastructure integration.
 - [../tests/PATTERNS.md](../tests/PATTERNS.md) — How to test code written here.
 - [../scripts/CONVENTIONS.md](../scripts/CONVENTIONS.md) — How scripts use this code.

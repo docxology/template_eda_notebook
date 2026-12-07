@@ -1,33 +1,32 @@
 # Reproducibility {#sec:reproducibility}
 
 This section explains how to regenerate every artifact in the study from a clean
-checkout. The exemplar's reproducibility guarantee is structural: each result is
+checkout. The exemplar’s reproducibility guarantee is structural: each result is
 produced by a tested function and a thin script, never transcribed by hand.
 
 ## How to regenerate everything
 
-Run the commands from the pinned Template checkout root after registering
-the notebook repository as `projects/working/template_eda_notebook`.
+From the repository root:
 
 ```bash
 # 1. Run the analysis (writes figures + summary CSV, prints output paths)
-uv run python projects/working/template_eda_notebook/scripts/eda_analysis.py
+uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
 
 # 1b. Regenerate the deterministic dataset sibling (optional; stage 02 runs it too)
-uv run python projects/working/template_eda_notebook/scripts/generate_measurements_data.py
+uv run python projects/templates/template_eda_notebook/scripts/generate_measurements_data.py
 
 # 2. Run the test suite with the coverage gate
-uv run pytest projects/working/template_eda_notebook/tests \
-    --cov=projects/working/template_eda_notebook/src --cov-fail-under=90
+uv run pytest projects/templates/template_eda_notebook/tests \
+    --cov=projects/templates/template_eda_notebook/src --cov-fail-under=90
 
 # 3. Render the manuscript
-uv run python scripts/pipeline/stage_03_render.py --project working/template_eda_notebook
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
 ```
 
 ## Generated artifact registry
 
 The analysis scripts write the following artifacts under
-`projects/working/template_eda_notebook/output/`:
+`projects/templates/template_eda_notebook/output/`:
 
 | Artifact | Produced by |
 |---|---|
@@ -49,11 +48,11 @@ source of truth.
   always produce the same bin counts, correlation values, and group counts.
 - `clean_dataset()` reports exactly how many rows it removed, so the
   complete-case row count is a checkable invariant.
-- `generate_measurements()` (`src/eda/generate.py`) regenerates a deterministic
+- `generate_measurements()` (`src/template_eda_notebook/eda/generate.py`) regenerates a deterministic
   *sibling* of the dataset from a fixed NumPy seed: the same schema, 120 rows,
   the same missingness pattern, and the same correlation sign structure. The
-  original fixture's exact random draw order is not recoverable, so the
-  generator deliberately reproduces the fixture's documented contract rather
+  original fixture’s exact random draw order is not recoverable, so the
+  generator deliberately reproduces the fixture’s documented contract rather
   than a byte-exact clone.
 
 ## Verification (no hand-transcribed numbers)
@@ -63,5 +62,5 @@ analysis script or registered in `data/claim_ledger.yaml` for evidence-registry
 validation. The manuscript intentionally does not embed volatile values, so
 prose and artifacts cannot disagree. The notebook itself is verified
 structurally by `tests/test_notebook.py`, which confirms it is valid nbformat,
-that its `from src` imports resolve to the library's public surface, and that no
+that its `from src` imports resolve to the library’s public surface, and that no
 cell defines its own logic.

@@ -1,32 +1,47 @@
 {
   "notebook": {
-    "code_digest": "911bc80eea9724bdedbd13d1aff7b71e221b07c4bb7d78805d13f84484e112c2",
+    "code_digest": "913fc07e4fed3a799049791fc68c31d3c066598b7a4f5b6a60955d8ccb5bd30d",
     "path": "notebooks/eda_walkthrough.ipynb"
   },
   "refresh_command": "uv run python scripts/refresh_notebook_binding.py",
   "schema_version": "template-eda-notebook-binding-v1",
-  "source_digest": "c3f4e2606153205bff0b50d329f0461463d0fbaa6b0f3daea6375fc1cbe853ff",
+  "source_digest": "7768ecccb4a6f57501bd0fdce8b2883bbaabe0f817b3cffcd3da744972ac5764",
   "sources": [
     {
-      "path": "src/eda/__init__.py"
+      "path": "scripts/execute_notebook.py"
     },
     {
-      "path": "src/eda/cleaning.py"
+      "path": "src/template_eda_notebook/__init__.py"
     },
     {
-      "path": "src/eda/correlation.py"
+      "path": "src/template_eda_notebook/eda/__init__.py"
     },
     {
-      "path": "src/eda/dataset.py"
+      "path": "src/template_eda_notebook/eda/cleaning.py"
     },
     {
-      "path": "src/eda/figures.py"
+      "path": "src/template_eda_notebook/eda/correlation.py"
     },
     {
-      "path": "src/eda/notebook_binding.py"
+      "path": "src/template_eda_notebook/eda/dataset.py"
     },
     {
-      "path": "src/eda/statistics.py"
+      "path": "src/template_eda_notebook/eda/figures.py"
+    },
+    {
+      "path": "src/template_eda_notebook/eda/notebook_binding.py"
+    },
+    {
+      "path": "src/template_eda_notebook/eda/notebook_oracle.py"
+    },
+    {
+      "path": "src/template_eda_notebook/eda/statistics.py"
+    },
+    {
+      "path": "src/template_eda_notebook/notebook_execution.py"
+    },
+    {
+      "path": "src/template_eda_notebook/notebook_publication.py"
     }
   ]
 }

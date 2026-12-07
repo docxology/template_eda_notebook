@@ -12,13 +12,13 @@ Hyperlinks must be informative. Never use placeholder text.
 - **BAD**: [this link](https://github.com/docxology/template) to see the template.
 - **GOOD**: See the [Research Project Template](https://github.com/docxology/template).
 
-For internal cross-references inside `docs/manuscript/`, prefer relative paths.
+For internal cross-references inside `manuscript/`, prefer relative paths.
 
 ---
 
 ## 2. Pandoc-Crossref Cross-References
 
-Inside `docs/manuscript/` files, use Pandoc-crossref `[@label]` syntax. **Never** use
+Inside `manuscript/` files, use Pandoc-crossref `[@label]` syntax. **Never** use
 raw LaTeX `\ref{}` macros — they render literally in HTML/slide outputs and
 bypass auto-numbering. Never hardcode figure or table numbers.
 
@@ -27,7 +27,7 @@ bypass auto-numbering. Never hardcode figure or table numbers.
 
 ### Figure Label Registry
 
-The three figures the analysis script produces from `src/eda/figures.py`:
+The three figures the analysis script produces from `src/template_eda_notebook/eda/figures.py`:
 
 | Anchor (in `03_results.md`) | PNG Filename | Figure-data preparer |
 |---|---|---|
@@ -67,11 +67,11 @@ def example() -> bool:
 ```
 
 ```bash
-uv run pytest projects/working/template_eda_notebook/tests -v
+uv run pytest projects/templates/template_eda_notebook/tests -v
 ```
 
 For inline code referencing file paths, use single backticks:
-`projects/working/template_eda_notebook/src/eda/dataset.py`.
+`projects/templates/template_eda_notebook/src/template_eda_notebook/eda/dataset.py`.
 
 ---
 
@@ -94,7 +94,7 @@ Do not use a `Table:` prefix and do not hardcode the table number — use
 
 ## 6. Adding a New Figure
 
-1. Add a figure-data preparer to `src/eda/figures.py` with a test in
+1. Add a figure-data preparer to `src/template_eda_notebook/eda/figures.py` with a test in
    `tests/test_figures.py`.
 2. Plot it in `scripts/eda_analysis.py` and write the PNG to `output/figures/`.
 3. Add the Pandoc image reference in `03_results.md`:
@@ -102,7 +102,7 @@ Do not use a `Table:` prefix and do not hardcode the table number — use
    ![Caption text describing the figure.](../output/figures/my_figure.png){#fig:my_label}
    ```
 4. Reference it: `See [@fig:my_label].`
-5. Update `docs/manuscript/AGENTS.md` and this registry, then re-run the pipeline.
+5. Update `manuscript/AGENTS.md` and this registry, then re-run the pipeline.
 
 ---
 

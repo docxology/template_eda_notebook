@@ -1,87 +1,97 @@
-# Run the EDA notebook and manuscript
+# Quick Start Guide
 
-The [walkthrough](../notebooks/eda_walkthrough.ipynb) loads the committed,
-synthetic [measurements CSV](../data/measurements.csv), reports incomplete cells,
-and calls the EDA library for complete-case summaries and correlations. The
-standalone checkout selects Python 3.15. Run these commands from the EDA checkout
-root. The notebook launch adds JupyterLab to its temporary environment.
+Get up and running with the `template_eda_notebook` exemplar in 5 minutes.
 
-```sh
-uv sync --locked --python 3.15 --extra dev
-MPLBACKEND=module://matplotlib_inline.backend_inline uv run --with jupyterlab jupyter lab notebooks/eda_walkthrough.ipynb
+## Prerequisites
+
+- Python 3.14 (3.14 and 3.15 are the supported minors)
+- [`uv`](https://github.com/astral-sh/uv) package manager (repo invariant — see the root `AGENTS.md`)
+- Git
+
+## Setup (One-Time)
+
+```bash
+# 1. Clone the template repository (if you haven't already)
+git clone https://github.com/docxology/template.git
+cd template
+
+# 2. Install dependencies at the repository root
+uv sync
+
+# 3. Verify installation
+uv run python --version
 ```
 
-When editing the notebook or EDA library, run
-`uv run python scripts/refresh_notebook_binding.py` to update the source binding
-and review the diff with the corresponding behavioral changes.
+## Run the Test Suite
 
-## Register the checkout and run the tests
+Validate the environment and check that the project test suite passes with the
+≥90% coverage gate:
 
-Install Git and uv. The pinned Template checkout selects Python 3.14
-for the registered run.
-Set `EDA_CHECKOUT` to the absolute path of a clean checkout.
-
-```sh
-git clone https://github.com/docxology/template.git eda-template-runner
-cd eda-template-runner
-git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
-uv sync --locked --python 3.14
-project=projects/working/template_eda_notebook
-mkdir -p projects/working
-git -C "$EDA_CHECKOUT" worktree add --detach "$PWD/$project" HEAD
+```bash
+uv run pytest projects/templates/template_eda_notebook/tests -v --tb=short
 ```
 
-From the runner root, check the correlation calculations first:
+Expected: passing tests and coverage above the 90% gate. Live collection counts
+are tracked in [`../../../docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md).
 
-```sh
-uv run --no-sync python -m pytest "$project/tests/test_correlation.py" -q
+## Execute the Analysis Pipeline
+
+Generate the EDA figures and the summary table:
+
+```bash
+uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
 ```
 
-Run the full suite with the coverage gate from the same environment. It
-includes the notebook-to-library binding and the headless analysis.
+**Outputs created under `projects/templates/template_eda_notebook/output/`:**
+- `figures/` — `height_histogram.png`, `correlation_heatmap.png`, `group_counts.png`
+- `data/` — `summary_statistics.csv`
 
-```sh
-uv run --no-sync python -m pytest "$project/tests" \
-  --cov="$project/src" --cov-fail-under=90
+## Explore Interactively
+
+Open the walkthrough notebook, which calls the same tested `template_eda_notebook.eda` functions:
+
+```
+notebooks/eda_walkthrough.ipynb
 ```
 
-## Generate analysis
+The cells contain no business logic — each one imports from `src` and calls a
+tested function. This is the notebook -> tested src extraction workflow in
+action.
 
-From the runner root, move any publication snapshot aside in the disposable
-worktree and generate fresh analysis outputs.
+## Render the Publication PDF
 
-```sh
-if [ -d "$project/output" ]; then
-  mv "$project/output" "$(mktemp -d)/published-output"
-fi
-uv run --no-sync python "$project/scripts/eda_analysis.py"
-uv run --no-sync python "$project/scripts/generate_measurements_data.py"
+```bash
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
 ```
 
-The analysis reads `data/measurements.csv` and writes three real plots, a
-summary CSV, and a figure registry. The separate generator writes a synthetic
-sibling at `output/data/measurements_generated.csv`.
+## View Results
 
-## Render and validate
+- **Figures**: browse `projects/templates/template_eda_notebook/output/figures/`
+- **Summary table**: `cat projects/templates/template_eda_notebook/output/data/summary_statistics.csv`
+- **PDF manuscript**: under `output/.../pdf/` after rendering
 
-Install Pandoc 3.14, matching pandoc-crossref v0.3.26b, and XeLaTeX with
-the [pinned runner's TeX packages](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md#install-missing-tools).
-Run both stages from the runner root:
+## Common Next Steps
 
-```sh
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project "${project#projects/}"
-uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "${project#projects/}"
-```
+- **Use your own data**: replace `data/measurements.csv` and update
+  `src/template_eda_notebook/eda/dataset.py::DatasetSchema`, then re-run the analysis.
+- **Add a new EDA step**: extend a module in `src/template_eda_notebook/eda/`, add a test, then call it
+  from the notebook and `scripts/eda_analysis.py` (see `docs/architecture.md`).
+- **Modify the manuscript**: edit markdown files under `manuscript/`, then
+  re-render.
 
-The [configuration](manuscript/config.yaml) controls publication metadata and render
-formats. Inspect the combined PDF in `$project/output/pdf/`, HTML at
-`$project/output/web/index.html`, and the slide PDFs under
-`$project/output/slides/`. Validation and provenance live in
-`$project/output/reports/`.
+## Getting Help
 
-After generating figures, run the offline link check from the staged project:
+- **Full documentation**: [`docs/README.md`](README.md) — navigation hub.
+- **Agent rules**: [`docs/agent_instructions.md`](agent_instructions.md).
+- **Troubleshooting**: [`docs/troubleshooting.md`](troubleshooting.md).
+- **FAQ**: [`docs/faq.md`](faq.md).
 
-```sh
-git diff --check
-lychee --offline README.md STANDALONE.md AGENTS.md 'docs/**/*.md'
-```
+## Quick Command Reference
+
+| Task | Command |
+|---|---|
+| Run tests | `uv run pytest projects/templates/template_eda_notebook/tests -v` |
+| Run analysis | `uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py` |
+| Render PDF | `uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook` |
+| Copy final deliverables | `uv run python scripts/pipeline/stage_05_copy.py --project templates/template_eda_notebook` |
+| Clean outputs | `rm -rf projects/templates/template_eda_notebook/output/` |
