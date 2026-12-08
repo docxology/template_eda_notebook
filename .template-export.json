@@ -98,7 +98,7 @@
     "tests/test_eda_analysis_script.py": "c25bbd3936208902bffd9044c348748a3d3766474adaf5bc75f21211edca2b95",
     "tests/test_figures.py": "0328194330ff5b918d79bd669ee95fb1c499899d502ebffc3cf49bcad2d240ab",
     "tests/test_generate_measurements_data.py": "ea428c513b8bb2321e12dc2c38fbf2e2a564f63c5aad282324f5d1683d506a73",
-    "tests/test_manuscript_font.py": "8687035f0cef872740eb8be1ffa0b16dce3098bba0d4dbfa44547f3f4fb36ff9",
+    "tests/test_manuscript_font.py": "2e9d1c4231873385b7adfa21e1b8f20a7b2ed4966d6e1a14a6f11385542bee3e",
     "tests/test_notebook.py": "d2bec2f1317b428d24392f9937c0448c90ee97e679031ec8efbca4e104c48b3b",
     "tests/test_notebook_binding.py": "c257333c73c6ce2691c1956aabb5a867b68d8cab216666cc72e367ecc502b082",
     "tests/test_notebook_execution.py": "9f66a7ca85dd5b04a568003f62f6ed45eeda78efb230acc8e190b7b72579483e",
@@ -109,6 +109,6 @@
   "infrastructure_version": "5.2.0",
   "resource_dependencies": [],
   "schema_version": 2,
-  "source_commit": "5dacf2fbd214bd99998858d34a8e4df0155726d6",
+  "source_commit": "5f6566160ed5787b91a20fab984d31ce1366a8ee",
   "source_project": "templates/template_eda_notebook"
 }
