@@ -58,8 +58,11 @@ uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
 uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
 ```
 
-**Inputs**: `manuscript/*.md` + `manuscript/config.yaml` + `manuscript/preamble.md`
-+ `manuscript/references.bib`.
+**Inputs**: the manuscript Markdown, configuration, preamble and bibliography,
+plus the generated figures and their registry. The standalone export keeps
+the manuscript under [`docs/manuscript/`](manuscript/README.md). Rerun the
+[local analysis command](api/README.md#local-commands) before rendering to
+regenerate alternate text from the plotted data.
 
 **Infrastructure modules involved**:
 
