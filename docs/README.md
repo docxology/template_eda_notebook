@@ -15,6 +15,7 @@ file index lives in [`AGENTS.md`](AGENTS.md).
 | File | Purpose | Audience |
 |---|---|---|
 | [`agent_instructions.md`](agent_instructions.md) | Hard rules for AI agents; verification checklist | AI agents, all developers |
+| [Local EDA interfaces](api/README.md) | Python function contracts and the local analysis and notebook commands | Developers |
 | [`architecture.md`](architecture.md) | Layer table, dependency direction, forbidden patterns, how-to-add-an-EDA-step | Developers |
 | [`testing_philosophy.md`](testing_philosophy.md) | Zero-mock policy, test-file inventory, class inventory (live counts → [`COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md)) | Developers, testers |
 | [`rendering_pipeline.md`](rendering_pipeline.md) | Manuscript → PDF flow; config.yaml controls | Content authors, developers |
@@ -93,5 +94,5 @@ grep -r "from infrastructure\|import infrastructure" projects/templates/template
 
 - [../AGENTS.md](../AGENTS.md) — Full project documentation.
 - [../README.md](../README.md) — Project quick start.
-- [../manuscript/AGENTS.md](../manuscript/AGENTS.md) — Manuscript directory rules and figure protocol.
+- [manuscript/AGENTS.md](manuscript/AGENTS.md) — Manuscript directory rules and figure protocol.
 - [output_conventions.md](output_conventions.md) — Output directory structure and regeneration.
