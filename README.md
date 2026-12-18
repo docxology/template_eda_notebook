@@ -92,7 +92,7 @@ From the standalone project root:
 ```bash
 : "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the genuine SDK wheel matching pyproject.toml}"
 uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
+uv pip install --no-sources --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
 .venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
 .venv/bin/python scripts/eda_analysis.py
 .venv/bin/python scripts/execute_notebook.py --startup-timeout 30 --cell-timeout 60 --run-timeout 180

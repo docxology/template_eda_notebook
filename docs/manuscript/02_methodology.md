@@ -71,8 +71,8 @@ The project is governed by a strict zero-mock policy, evaluated by running
 Falling below that floor fails the gate outright (`--cov-fail-under` enforces it).
    `projects/templates/template_eda_notebook/src/`; because the threshold is
    wired through `--cov-fail-under`, any drop below the floor fails the test
-   process itself rather than producing a warning. The live figure is tracked in
-   [`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md). Negative
+   process itself rather than producing a warning. Coverage recorded for this
+   render pin is listed in the [generated test and coverage counts](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/docs/_generated/COUNTS.md). Negative
    control: `tests/test_cleaning.py::TestCleanDataset::test_all_rows_missing_yields_empty`
    feeds an all-invalid input frame and asserts the documented empty-frame result,
    so the measured coverage exercises failure behavior, not only happy paths.
