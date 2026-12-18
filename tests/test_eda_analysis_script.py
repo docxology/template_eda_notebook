@@ -81,7 +81,7 @@ class TestEdaAnalysisScript:
         assert all((registry.parent / record["filename"]).is_file() for record in payload["figures"])
         records = {record["label"]: record for record in payload["figures"]}
         references: set[str] = set()
-        for path in (_PROJECT_ROOT / "manuscript").glob("*.md"):
+        for path in (_PROJECT_ROOT / "docs" / "manuscript").glob("*.md"):
             if path.name in {"AGENTS.md", "README.md"}:
                 continue
             references.update(re.findall(r"\{#(fig:[A-Za-z0-9_:-]+)\}", path.read_text(encoding="utf-8")))
