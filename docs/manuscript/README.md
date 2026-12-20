@@ -6,8 +6,9 @@ thin analysis script — every claim traces to a tested function in `src/templat
 
 ## Manuscript Structure
 
-The `manuscript/` directory contains the raw markdown the renderer
-(`infrastructure/rendering/pdf_renderer.py`) transforms into the final PDF:
+This directory is `docs/manuscript/` in the standalone checkout and
+`manuscript/` under the source project in Template. Template renders the
+following inputs into the publication:
 
 - `00_abstract.md`: Abstract — the EDA archetype and the headline finding.
 - `01_introduction.md`: Why EDA; the notebook -> tested src extraction idea.
@@ -17,6 +18,8 @@ The `manuscript/` directory contains the raw markdown the renderer
 - `05_experimental_setup.md`: Dataset schema, environment, reproduction commands.
 - `06_reproducibility.md`: Artifact inventory and regeneration commands.
 - `07_scope_and_related_work.md`: Scope limits and related EDA literature.
+- `99_references.md`: References heading and bibliography placement.
+- `config.yaml`, `preamble.md`, and `references.bib`: Render configuration, LaTeX preamble, and bibliography.
 
 ## Architecture
 
@@ -27,7 +30,7 @@ graph TD
 
     Script["scripts/eda_analysis.py"]:::project
     Lib["src/template_eda_notebook/eda/*"]:::project
-    Manuscript["manuscript/*.md"]:::project
+    Manuscript["Authored Markdown"]:::project
     Rendering["infrastructure.rendering"]:::infra
 
     Script -->|calls| Lib
@@ -37,13 +40,28 @@ graph TD
     Rendering -->|produces| PDF["output/.../pdf/...combined.pdf"]:::project
 ```
 
-## Quick Start
+## Quick start
 
-```bash
-# From repository root
-uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
-uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
-```
+From the [prepared standalone checkout](../../README.md#standalone-project-commands),
+run `.venv/bin/python scripts/eda_analysis.py` to regenerate figures and summary
+statistics. Follow the [standalone render procedure](../rendering_pipeline.md#standalone-checkout)
+for the full Template render and validation. The standalone [export metadata](../../.template-export.json)
+records the exact Template source revision. In the Template checkout, the
+project selector for the canonical source manuscript is
+`templates/template_eda_notebook`, and Stage 03 renders the manuscript before
+Stage 04 validates its outputs.
+
+The [claim ledger](../../data/claim_ledger.yaml) lists the fixture and analysis
+values cited in the manuscript. The `source` strings identify upstream
+Template locations and symbols. Follow `artifact_path` from the standalone
+checkout root to inspect the referenced file. The
+[pinned evidence collector](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/infrastructure/validation/evidence_registry_collectors.py#L259-L307)
+uses the ledger's `claims` list, retains `source_tier` as a category for the
+source, and uses `freshness` to flag stale or retired entries. The collector
+does not require a ledger-level schema version. Verify the values from the
+[fixture](../../data/measurements.csv), the [local analysis](../api/README.md#local-commands)
+and [results section](03_results.md). See the [output inventory](../output_inventory.md)
+for separately recorded validation, render provenance and release evidence.
 
 ## AI Agent Directives
 
@@ -54,5 +72,5 @@ figure protocol.
 ## See also
 
 - [`SYNTAX.md`](SYNTAX.md) — Pandoc citation / cross-reference conventions.
-- [`../../../docs/guides/manuscript-semantics.md`](../../../../docs/guides/manuscript-semantics.md) — Repository-wide manuscript semantics.
-- [`../../../AGENTS.md`](../../../AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.
+- [Template manuscript semantics](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/docs/guides/manuscript-semantics.md) — Repository-wide manuscript semantics.
+- [Template project roster](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/projects/AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.
