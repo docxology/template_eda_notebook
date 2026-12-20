@@ -44,8 +44,8 @@ graph TD
 
 From the [prepared standalone checkout](../../README.md#standalone-project-commands),
 run `.venv/bin/python scripts/eda_analysis.py` to regenerate figures and summary
-statistics. The [rendering guide](../rendering_pipeline.md) explains the full
-Template procedure. The standalone [export metadata](../../.template-export.json)
+statistics. Follow the [standalone render procedure](../rendering_pipeline.md#standalone-checkout)
+for the full Template render and validation. The standalone [export metadata](../../.template-export.json)
 records the exact Template source revision. In the Template checkout, the
 project selector for the canonical source manuscript is
 `templates/template_eda_notebook`, and Stage 03 renders the manuscript before

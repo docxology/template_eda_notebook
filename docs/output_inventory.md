@@ -32,8 +32,8 @@ The [Template artifact collector](https://github.com/docxology/template/blob/5f6
 records project-relative paths, byte sizes and SHA-256 digests. In the
 standalone fallback scan, `standalone-output-scan` with stage number `0`
 identifies inventory admission. `contract_match: true` on these rows describes
-that admission. The timestamp is blank when the producer has no
-`SOURCE_DATE_EPOCH`. The [stable inventory rules](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/infrastructure/core/pipeline/artifacts/_inventory.py)
+that admission. The timestamp is blank when `SOURCE_DATE_EPOCH` is unset or has
+non-digit content. The [stable inventory rules](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/infrastructure/core/pipeline/artifacts/_inventory.py)
 exclude the manifest itself, validation and provenance reports, and logs.
 Use the separate validation report and source-bound provenance from a fresh
 render when you need evidence for a specific revision. The tracked historical
@@ -71,7 +71,7 @@ Use the [standalone setup](../README.md#standalone-project-commands) and run
 `.venv/bin/python scripts/eda_analysis.py` from the standalone root to rebuild
 the analysis and figure outputs. Run the notebook separately if you need fresh
 execution evidence. For a full manuscript render and validation, follow the
-[Template pipeline guide](rendering_pipeline.md) from the Template checkout.
+[standalone render procedure](rendering_pipeline.md#standalone-checkout).
 
 ## See Also
 

@@ -67,8 +67,8 @@ figure-data preparer in `src/template_eda_notebook/eda/figures.py`:
 3. **Regenerate analysis outputs** from the prepared standalone root with
    `.venv/bin/python scripts/eda_analysis.py`.
 4. **Render and validate** from the paired Template checkout using the
-   [rendering guide](../rendering_pipeline.md). Use the exact export pin when
-   reproducing the standalone snapshot's renderer.
+   [standalone render procedure](../rendering_pipeline.md#standalone-checkout).
+   Use the exact export pin when reproducing the standalone snapshot's renderer.
 5. **Verify figures and the summary table appear** in the rendered PDF.
 
 ## Conventions
