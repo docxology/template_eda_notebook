@@ -23,3 +23,27 @@ walkthrough with the selected interpreter and verifies its fresh outputs.
 
 See the [rendering guide](../rendering_pipeline.md) for the Template stages
 that consume the figure files and registry.
+
+## Notebook binding
+
+[`data/notebook_binding.json`](../../data/notebook_binding.json) uses
+`template-eda-notebook-binding-v1`. The [binding helpers](../../src/template_eda_notebook/eda/notebook_binding.py)
+compute two SHA-256 digests. The notebook digest hashes a compact JSON array
+of concatenated code-cell source strings in notebook order. Markdown cells,
+cell metadata, saved outputs, and execution counts are outside that digest.
+The source digest hashes compact, key-sorted JSON containing each declared
+relative path and the SHA-256 of its raw file bytes, ordered by path.
+
+The scope is the notebook and the source list declared by
+[`scripts/refresh_notebook_binding.py`](../../scripts/refresh_notebook_binding.py).
+The separate analysis script `scripts/eda_analysis.py` and its path helper
+`src/template_eda_notebook/project_paths.py` are outside that list. Use the
+[artifact inventory](../output_inventory.md) for analysis and render evidence.
+Fresh notebook execution produces a separate evidence report.
+
+From the prepared standalone checkout, verify the checked-in binding with
+`.venv/bin/python -I -m pytest tests/test_notebook_binding.py`. The validator
+returns issue messages for malformed or unresolved inputs and digest drift.
+After an intentional change to a bound input, run
+`.venv/bin/python scripts/refresh_notebook_binding.py` to rewrite the checked-in
+receipt, then rerun the test.

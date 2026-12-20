@@ -1,9 +1,8 @@
 # Rendering Pipeline: Manuscript → PDF
 
-The `manuscript/` directory contains the narrative components of the research. It
-is compiled into a publication-ready PDF by the template's rendering
-infrastructure. This document describes each step, what it produces, and how to
-troubleshoot failures.
+Template renders the manuscript under `manuscript/` in the bundled exemplar
+and under `docs/manuscript/` in the standalone export. Use the workflow below
+that matches the source you want to render.
 
 ## Prerequisite: Mermaid diagrams need `chrome-headless-shell`
 
@@ -25,9 +24,53 @@ npx --yes puppeteer browsers install chrome-headless-shell
 Per-section slide PDFs do **not** invoke `mmdc`, so "slides render but the
 combined PDF fails" is the signature of this missing dependency.
 
-## The Flow
+## Standalone checkout
 
-The pipeline has three steps. Each must complete before the next begins.
+Use a disposable Template checkout at the source revision recorded in the
+standalone [export metadata](../.template-export.json). Install the pinned
+Template checkout's dependencies with `uv sync --locked` and prepare
+[Pandoc, pandoc-crossref and XeLaTeX](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/docs/guides/startup-and-setup.md).
+The standalone export has its own project runtime. Install that runtime in
+the isolated project copy using the [standalone SDK setup](../README.md#standalone-project-commands)
+before running analysis. Use the genuine SDK wheel matching the standalone
+project's declared version. Template's runtime runs the render and validation
+stages.
+
+From the pinned Template root, set `EDA_CHECKOUT` to the absolute path of the
+standalone Git checkout at the revision you want to render. Use a fresh
+`working/template_eda_notebook` slot. This copies the selected committed source,
+including `docs/manuscript/` and the shipped measurements CSV.
+
+```bash
+EDA_REVISION=$(git -C "$EDA_CHECKOUT" rev-parse HEAD)
+EDA_RENDER_PROJECT=projects/working/template_eda_notebook
+git clone --no-local --no-checkout -- "$EDA_CHECKOUT" "$EDA_RENDER_PROJECT"
+git -C "$EDA_RENDER_PROJECT" checkout --detach "$EDA_REVISION"
+```
+
+After preparing the standalone runtime in that copy, run these commands from
+the pinned Template root. The analysis writes the figures, registry and summary
+CSV used by the render. Run the notebook command in the project copy as well
+when you need fresh notebook evidence.
+
+```bash
+(cd "$EDA_RENDER_PROJECT" && .venv/bin/python scripts/eda_analysis.py)
+export TEMPLATE_SKIP_LINK_SYNC=1
+export SOURCE_DATE_EPOCH=$(git -C "$EDA_RENDER_PROJECT" show -s --format=%ct HEAD)
+.venv/bin/python -B scripts/pipeline/stage_03_render.py --project working/template_eda_notebook --skip-manuscript-hydration
+.venv/bin/python -B scripts/pipeline/stage_04_validate.py --project working/template_eda_notebook
+```
+
+The standalone manuscript has static authored inputs and uses already
+prepared figures, so Stage 03 skips variable hydration. Check the combined
+PDF, web and slide outputs under the project copy's `output/`, along with its
+validation report and rendered provenance.
+
+## Bundled Template project
+
+Run from the Template monorepo root. The selector
+`templates/template_eda_notebook` renders the manuscript bundled at that
+Template revision.
 
 ### 1. Analysis
 
@@ -75,11 +118,12 @@ regenerate alternate text from the plotted data.
 **Outputs**: a combined publication PDF, per-section Beamer slides, and HTML
 versions of each section, all under `output/`.
 
-### 3. Copy deliverables
+### 3. Validate and copy deliverables
 
 **Script**: `scripts/pipeline/stage_05_copy.py` (at the repository root)
 
 ```bash
+uv run python scripts/pipeline/stage_04_validate.py --project templates/template_eda_notebook
 uv run python scripts/pipeline/stage_05_copy.py --project templates/template_eda_notebook
 ```
 
