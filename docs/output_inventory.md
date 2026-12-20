@@ -40,17 +40,29 @@ render when you need evidence for a specific revision. The tracked historical
 manifest at `7d7bcc1` has no `inventory_mode`, a field required by the current
 pinned parser. Its file digests describe that checked-in output snapshot.
 
+The [August 2026 standalone mirror](https://github.com/docxology/template_eda_notebook/tree/7b1d99739c530b6293d4dcbf447115b0d8f62979)
+preserves the same manifest and all 32 recorded artifacts. The nine chapters
+under its `manuscript/` directory match the source hashes in the retained
+provenance. The same records bind the combined Markdown in that mirror.
+Use this revision to inspect the historical output with its matching source.
+
 The [v1.0.0 GitHub release](https://github.com/docxology/template_eda_notebook/releases/tag/v1.0.0)
 and [v1.0.0 Zenodo deposit](https://zenodo.org/records/21086293) carry the
-same release PDF as `output/data/publication_ledger.json` records.
+same release PDF as `output/data/publication_ledger.json` records. The
+[standalone v1.0.0 tag](https://github.com/docxology/template_eda_notebook/tree/476084c10a8a82c864df202903f534f558755b96)
+contains a byte-identical copy in `output/pdf/`.
 The [concept DOI](https://doi.org/10.5281/zenodo.21086292) covers all versions.
 Use the v1.0.0 deposit for the archived bytes and the tracked manifest's
 different PDF digest for its working-output snapshot. GitHub reports the
 release on June 30, 2026. The ledger timestamp records the release workflow's
 receipt write, and [`CITATION.cff`](../CITATION.cff) declares July 10, 2026 as
 its release date. Read the GitHub timestamp as the observed publication date.
-The original invocation is unavailable for independent confirmation of the
-ledger's `dry_run` and `sandbox` flags. The
+The [contemporaneous Template release commit](https://github.com/docxology/template/commit/ff46880fc5036420ec92ee85d76915db588a9b75)
+records running `scripts/publish_project_release.py --reserve-doi-first --production`.
+Its [publisher option handling](https://github.com/docxology/template/blob/ff46880fc5036420ec92ee85d76915db588a9b75/scripts/publish_project_release.py#L89-L125)
+defines dry run as opt-in and selects production when requested. This agrees
+with `dry_run: false` and `sandbox: false` in the ledger. The exact upstream
+checkout and working-tree state at invocation remain unverified. The
 [pairing checker](https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/infrastructure/publishing/release/release_pairing.py)
 checks recorded fields. Verify archived bytes against the release asset.
 
