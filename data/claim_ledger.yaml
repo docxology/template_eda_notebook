@@ -40,7 +40,7 @@ claims:
     source: projects/templates/template_eda_notebook/manuscript/03_results.md strongest_pairs top_n
     source_tier: manuscript_claim
     freshness: active
-    artifact_path: docs/manuscript/03_results.md
+    artifact_path: manuscript/03_results.md
   - claim_id: correlation-color-scale-minimum
     kind: number
     value: -1

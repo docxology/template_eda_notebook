@@ -13,7 +13,7 @@ from pypdf import PdfReader
 
 @pytest.mark.timeout(90)
 def test_manuscript_juliamono_uses_installed_family_and_embeds_all_faces(tmp_path: Path) -> None:
-    preamble = Path(__file__).resolve().parents[1] / "docs/manuscript/preamble.md"
+    preamble = Path(__file__).resolve().parents[1] / "manuscript/preamble.md"
     before = preamble.read_bytes()
     (declaration,) = re.findall(r"\\setmonofont\{[^}]+\}\[[^\]]*\]", before.decode())
     assert "Path" not in declaration and "JuliaMono" in declaration

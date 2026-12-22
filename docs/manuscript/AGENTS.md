@@ -4,10 +4,10 @@ type: "manuscript_guide"
 version: "1.0.0"
 ---
 
-# Manuscript authoring guide
+# Manuscript (`projects/templates/template_eda_notebook/manuscript/`)
 
 Repository-wide agent rules for this exemplar live in
-[Agent instructions](../agent_instructions.md). This file
+[`../docs/agent_instructions.md`](../docs/agent_instructions.md). This file
 covers **manuscript-specific** editing: file roles, figure protocol, and the
 section modification workflow.
 
@@ -15,7 +15,7 @@ This exemplar keeps the manuscript deliberately simple: it describes the EDA
 workflow in prose and references the figures the analysis script produces. It
 does **not** use the `{{VARIABLE}}` token-injection pipeline — every numeric
 claim is either reproduced by the reader running `scripts/eda_analysis.py` or
-registered in [the claim ledger](../../data/claim_ledger.yaml). The
+registered in [`../data/claim_ledger.yaml`](../data/claim_ledger.yaml). The
 `config.yaml` block remains the configuration source of truth for paper
 metadata.
 
@@ -55,7 +55,7 @@ figure-data preparer in `src/template_eda_notebook/eda/figures.py`:
 
 1. Add a figure-data preparer to `src/template_eda_notebook/eda/figures.py` (returns a dataclass of
    numbers; no matplotlib) and a test in `tests/test_figures.py`.
-2. Plot it in [`scripts/eda_analysis.py`](../../scripts/eda_analysis.py) and
+2. Plot it in [`../scripts/eda_analysis.py`](../scripts/eda_analysis.py) and
    write the PNG under `output/figures/`.
 3. Reference it in a manuscript section with a Pandoc image line and `{#fig:…}`.
 
@@ -64,11 +64,14 @@ figure-data preparer in `src/template_eda_notebook/eda/figures.py`:
 1. **Update the prose** in `02_methodology.md` / `03_results.md` to match the
    code.
 2. **Add or extend tests** in the matching `tests/test_*.py`.
-3. **Regenerate analysis outputs** from the prepared standalone root with
-   `.venv/bin/python scripts/eda_analysis.py`.
-4. **Render and validate** from the paired Template checkout using the
-   [standalone render procedure](../rendering_pipeline.md#standalone-checkout).
-   Use the exact export pin when reproducing the standalone snapshot's renderer.
+3. **Regenerate analysis outputs**:
+   ```bash
+   uv run python projects/templates/template_eda_notebook/scripts/eda_analysis.py
+   ```
+4. **Render PDF** from the repository root:
+   ```bash
+   uv run python scripts/pipeline/stage_03_render.py --project templates/template_eda_notebook
+   ```
 5. **Verify figures and the summary table appear** in the rendered PDF.
 
 ## Conventions
@@ -84,6 +87,6 @@ figure-data preparer in `src/template_eda_notebook/eda/figures.py`:
 
 - [`README.md`](README.md) — Quick orientation.
 - [`SYNTAX.md`](SYNTAX.md) — Pandoc syntax reference for this manuscript.
-- [Rendering pipeline](../rendering_pipeline.md) — Manuscript → PDF flow.
-- [Figure-data helpers](../../src/template_eda_notebook/eda/figures.py) — Figure-data preparers.
-- [`scripts/eda_analysis.py`](../../scripts/eda_analysis.py) — Thin orchestrator that writes the figures.
+- [`../docs/rendering_pipeline.md`](../docs/rendering_pipeline.md) — Manuscript → PDF flow.
+- [`../src/template_eda_notebook/eda/figures.py`](../src/template_eda_notebook/eda/figures.py) — Figure-data preparers.
+- [`../scripts/eda_analysis.py`](../scripts/eda_analysis.py) — Thin orchestrator that writes the figures.
