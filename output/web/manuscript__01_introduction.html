@@ -186,7 +186,7 @@ Template</a> ecosystem, demonstrating how a computational notebook can
 stay reproducible by delegating every computation to a fully-tested
 library. The prose, the labelled figures, and the summary table are all
 produced through an auditable custody chain: a deterministic dataset,
-tested functions in <code>src/eda/</code>, a thin analysis script, and
+tested functions in <code>src/template_eda_notebook/eda/</code>, a thin analysis script, and
 multi-format rendering.</p>
 <h2 id="why-exploratory-data-analysis">Why exploratory data
 analysis</h2>
@@ -211,7 +211,7 @@ Concretely:</p>
 logic of its own.</li>
 <li>Each analytical step — loading, cleaning, summarizing, correlating,
 preparing figure data — is a typed, documented function in
-<code>src/eda/</code> with a test that asserts an exact numeric
+<code>src/template_eda_notebook/eda/</code> with a test that asserts an exact numeric
 property.</li>
 <li>A thin script (<code>scripts/eda_analysis.py</code>) runs the same
 pipeline headless and writes the figures and a summary CSV to
@@ -221,7 +221,7 @@ pipeline headless and writes the figures and a summary CSV to
 context</h2>
 <p>The project sits on the repository’s three pillars:</p>
 <ol type="1">
-<li><strong><code>src/eda/</code> library</strong>: pure pandas/numpy
+<li><strong><code>src/template_eda_notebook/eda/</code> library</strong>: pure pandas/numpy
 data transforms — no plotting, no file I/O, no
 <code>infrastructure</code> imports. This purity is what makes the
 library forkable and trivially testable.</li>
@@ -248,7 +248,7 @@ manuscript</h2>
 <ul>
 <li><strong><span class="citation"
 data-cites="sec:methodology">[@sec:methodology]</span></strong> ties
-each EDA step to its function in <code>src/eda/</code>.</li>
+each EDA step to its function in <code>src/template_eda_notebook/eda/</code>.</li>
 <li><strong><span class="citation"
 data-cites="sec:results">[@sec:results]</span></strong> is
 figure-centric: each panel names the figure-data preparer that produced

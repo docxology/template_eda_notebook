@@ -1,22 +1,16 @@
-# `template_eda_notebook/src/eda/` - agent guide
+# `template_eda_notebook/src/eda/` - legacy compatibility shim
 
 ## Purpose
 
-Tested exploratory-data-analysis primitives: dataset loading, cleaning,
-descriptive statistics, correlation ranking, plot-ready figure data, and
-deterministic fixture generation. The walkthrough notebook and the thin
-scripts import from here.
+This subpackage preserves the historical ``import eda`` surface for downstream
+callers. It contains no implementation: every module re-exports the canonical
+code in `src/template_eda_notebook/eda/`.
 
 ## Rules
 
-- Keep this subpackage standalone: import only `numpy`/`pandas`; never import
-  `infrastructure.*` or a sibling project (no-cross-project-import drift rule).
-- Never render plots here. Figure modules return plot-ready data structures;
-  matplotlib stays in `scripts/` (thin-orchestrator contract).
-- Surface missingness explicitly (no silent imputation) and keep every transform
-  side-effect-free so tests stay deterministic.
-- Re-export the public surface from `src/__init__.py` so callers write
-  `from src import load_dataset` regardless of internal layout.
+- Never add behaviour here; update the canonical package and re-export.
+- Keep the shim import-only so the legacy and canonical surfaces cannot
+  diverge.
 
 ## See Also
 

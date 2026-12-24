@@ -208,7 +208,7 @@ dataset. Every figure and the summary table are produced by the <a
 href="https://github.com/docxology/template/blob/main/projects/templates/template_eda_notebook/scripts/eda_analysis.py">EDA
 analysis orchestrator</a> (<code>scripts/eda_analysis.py</code>), which
 calls the tested figure-data preparers in
-<code>src/eda/figures.py</code>. Running the script regenerates the
+<code>src/template_eda_notebook/eda/figures.py</code>. Running the script regenerates the
 figures under <code>../figures/</code> and the summary CSV under
 <code>output/data/</code>; the prose below describes what those
 artifacts show.</p>
@@ -228,10 +228,10 @@ the distribution of height across the complete-case dataset, binned by
 <code>histogram_data()</code> and plotted by the analysis script.</p>
 <figure id="fig:height_histogram">
 <img src="../figures/height_histogram.png"
-alt="Height distribution: bin counts produced by histogram_data(frame, &quot;height_cm&quot;, bins=10) in src/eda/figures.py and plotted as a bar chart by scripts/eda_analysis.py ." />
+alt="Height distribution: bin counts produced by histogram_data(frame, &quot;height_cm&quot;, bins=10) in src/template_eda_notebook/eda/figures.py and plotted as a bar chart by scripts/eda_analysis.py ." />
 <figcaption>Height distribution: bin counts produced
 by <code>histogram_data(frame, "height_cm", bins=10)</code> in
-<code>src/eda/figures.py</code> and plotted as a bar chart by
+<code>src/template_eda_notebook/eda/figures.py</code> and plotted as a bar chart by
 <code>scripts/eda_analysis.py</code>. The bin counts sum to the number
 of complete-case rows; the shape is the roughly bell-shaped spread
 expected from the generating process.</figcaption>
@@ -283,7 +283,7 @@ non-missing observations, mean, sample standard deviation, minimum,
 median, and maximum for one numeric feature.</p>
 <table id="tbl:summary_statistics">
 <caption>Summary-statistics table written by the analysis script from
-<code>src/eda/statistics.py::summary_statistics()</code>. The concrete
+<code>src/template_eda_notebook/eda/statistics.py::summary_statistics()</code>. The concrete
 numbers are reproduced verbatim by running the script — the manuscript
 intentionally does not transcribe volatile values, so prose and CSV
 cannot drift.</caption>

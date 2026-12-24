@@ -181,11 +181,11 @@
 <h1 id="sec:methodology">Methodology</h1>
 <p>This section maps each step of the exploratory analysis to the tested
 function that implements it. Every function lives in
-<code>src/eda/</code>, takes a <code>pandas.DataFrame</code> in, and
+<code>src/template_eda_notebook/eda/</code>, takes a <code>pandas.DataFrame</code> in, and
 returns data out — no plotting, no file I/O — so the notebook, the
 analysis script, and this manuscript all reach the same code.</p>
 <h2 id="dataset-loading-and-schema">Dataset loading and schema</h2>
-<p><code>src/eda/dataset.py::load_dataset()</code> reads the shipped CSV
+<p><code>src/template_eda_notebook/eda/dataset.py::load_dataset()</code> reads the shipped CSV
 and coerces the numeric columns with
 <code>pandas.to_numeric(errors="coerce")</code>. Coercion is deliberate:
 a blank or non-numeric cell becomes <code>NaN</code> rather than raising
@@ -196,7 +196,7 @@ group column, and three numeric features), which downstream functions
 consult instead of re-sniffing dtypes.</p>
 <h2 id="cleaning-explicit-reported-row-removal">Cleaning: explicit,
 reported row removal</h2>
-<p><code>src/eda/cleaning.py::clean_dataset()</code> drops any row
+<p><code>src/template_eda_notebook/eda/cleaning.py::clean_dataset()</code> drops any row
 missing a numeric feature and returns a <code>CleaningReport</code>
 recording how many rows entered, how many remained, and how many were
 dropped. This exemplar makes a deliberate choice — listwise deletion
@@ -207,7 +207,7 @@ columns (mean 0, sample standard deviation 1), with a guard that maps a
 constant or single-row column to zeros instead of producing
 <code>inf</code>/<code>NaN</code>.</p>
 <h2 id="descriptive-statistics">Descriptive statistics</h2>
-<p><code>src/eda/statistics.py::summary_statistics()</code> returns one
+<p><code>src/template_eda_notebook/eda/statistics.py::summary_statistics()</code> returns one
 <code>ColumnSummary</code> per numeric column — count of non-missing
 observations, mean, sample standard deviation, minimum, median, and
 maximum — computed with real pandas aggregation.
@@ -215,7 +215,7 @@ maximum — computed with real pandas aggregation.
 grouped by the categorical column, sorted by group name for
 deterministic output.</p>
 <h2 id="correlation-structure">Correlation structure</h2>
-<p><code>src/eda/correlation.py::correlation_matrix()</code> returns the
+<p><code>src/template_eda_notebook/eda/correlation.py::correlation_matrix()</code> returns the
 Pearson correlation matrix of the numeric columns [tukey1977eda]. The
 companion <code>strongest_pairs(matrix, top_n)</code> ranks the distinct
 off-diagonal feature pairs by absolute correlation while preserving sign
@@ -224,7 +224,7 @@ points directly at the relationships worth investigating. Each unordered
 pair appears exactly once.</p>
 <h2 id="figure-data-preparers">Figure-data preparers</h2>
 <p>Plotting is kept out of the library entirely.
-<code>src/eda/figures.py</code> returns <em>plot-ready data
+<code>src/template_eda_notebook/eda/figures.py</code> returns <em>plot-ready data
 structures</em> — bin counts and edges for a histogram, a square value
 grid plus labels for a correlation heatmap, and sorted category counts
 for a bar chart — as frozen dataclasses of plain numbers. The thin
@@ -260,7 +260,7 @@ href="../../../../docs/_generated/COUNTS.md"><code>docs/_generated/COUNTS.md</co
 </ol>
 <h2 id="figure-generation-contract">Figure generation contract</h2>
 <p>Each figure in <code>03_results.md</code> maps to a figure-data
-preparer in <code>src/eda/figures.py</code>: <code>histogram_data</code>
+preparer in <code>src/template_eda_notebook/eda/figures.py</code>: <code>histogram_data</code>
 → height histogram, <code>correlation_heatmap_data</code> →
 feature-correlation heatmap, and <code>group_count_data</code> →
 per-group row counts. Captions name the preparer and the key parameters

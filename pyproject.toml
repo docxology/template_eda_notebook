@@ -82,12 +82,10 @@ exclude_lines = [
     "raise NotImplementedError",
 ]
 
-[tool.uv]
-# Inherits workspace settings from root pyproject.toml
-
-[tool.uv.sources]
-# Checkout development only; standalone acceptance installs the genuine platform wheel.
-research-project-template = { path = "../../..", editable = true }
+[tool.setuptools.packages.find]
+# Ship the canonical package plus the import-only `eda` compatibility shim.
+where = ["src"]
+include = ["template_eda_notebook*", "eda*"]
 
 # Compatibility contract for this independent exemplar release.
 [tool.template]

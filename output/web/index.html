@@ -691,7 +691,7 @@ logic in its cells.</p>
 <p>We ship a deterministic dataset (<code>data/measurements.csv</code>)
 with a designed correlation structure and a handful of missing values,
 then load, clean, summarize, correlate, and visualize it entirely
-through tested functions in <code>src/eda/</code>. The library is
+through tested functions in <code>src/template_eda_notebook/eda/</code>. The library is
 side-effect-free — no plotting and no file I/O — and standalone (numpy
 and pandas only), so it is covered above the 90% project gate and reused
 identically from the notebook, the thin analysis script
@@ -716,7 +716,7 @@ Template</a> ecosystem, demonstrating how a computational notebook can
 stay reproducible by delegating every computation to a fully-tested
 library. The prose, the labelled figures, and the summary table are all
 produced through an auditable custody chain: a deterministic dataset,
-tested functions in <code>src/eda/</code>, a thin analysis script, and
+tested functions in <code>src/template_eda_notebook/eda/</code>, a thin analysis script, and
 multi-format rendering.</p>
 <h2 data-number="2.1" id="why-exploratory-data-analysis"><span
 class="header-section-number">2.1</span> Why exploratory data
@@ -744,7 +744,7 @@ Concretely:</p>
 logic of its own.</li>
 <li>Each analytical step — loading, cleaning, summarizing, correlating,
 preparing figure data — is a typed, documented function in
-<code>src/eda/</code> with a test that asserts an exact numeric
+<code>src/template_eda_notebook/eda/</code> with a test that asserts an exact numeric
 property.</li>
 <li>A thin script (<code>scripts/eda_analysis.py</code>) runs the same
 pipeline headless and writes the figures and a summary CSV to
@@ -755,7 +755,7 @@ class="header-section-number">2.3</span> Template architecture
 context</h2>
 <p>The project sits on the repository’s three pillars:</p>
 <ol type="1">
-<li><strong><code>src/eda/</code> library</strong>: pure pandas/numpy
+<li><strong><code>src/template_eda_notebook/eda/</code> library</strong>: pure pandas/numpy
 data transforms — no plotting, no file I/O, no
 <code>infrastructure</code> imports. This purity is what makes the
 library forkable and trivially testable.</li>
@@ -782,7 +782,7 @@ class="header-section-number">2.5</span> Reader’s guide to the
 manuscript</h2>
 <ul>
 <li><strong>sec. <a href="#sec:methodology">3</a></strong> ties each EDA
-step to its function in <code>src/eda/</code>.</li>
+step to its function in <code>src/template_eda_notebook/eda/</code>.</li>
 <li><strong>sec. <a href="#sec:results">4</a></strong> is
 figure-centric: each panel names the figure-data preparer that produced
 it.</li>
@@ -800,12 +800,12 @@ EDA toolkit.</li>
 class="header-section-number">3</span> Methodology</h1>
 <p>This section maps each step of the exploratory analysis to the tested
 function that implements it. Every function lives in
-<code>src/eda/</code>, takes a <code>pandas.DataFrame</code> in, and
+<code>src/template_eda_notebook/eda/</code>, takes a <code>pandas.DataFrame</code> in, and
 returns data out — no plotting, no file I/O — so the notebook, the
 analysis script, and this manuscript all reach the same code.</p>
 <h2 data-number="3.1" id="dataset-loading-and-schema"><span
 class="header-section-number">3.1</span> Dataset loading and schema</h2>
-<p><code>src/eda/dataset.py::load_dataset()</code> reads the shipped CSV
+<p><code>src/template_eda_notebook/eda/dataset.py::load_dataset()</code> reads the shipped CSV
 and coerces the numeric columns with
 <code>pandas.to_numeric(errors="coerce")</code>. Coercion is deliberate:
 a blank or non-numeric cell becomes <code>NaN</code> rather than raising
@@ -817,7 +817,7 @@ consult instead of re-sniffing dtypes.</p>
 <h2 data-number="3.2" id="cleaning-explicit-reported-row-removal"><span
 class="header-section-number">3.2</span> Cleaning: explicit, reported
 row removal</h2>
-<p><code>src/eda/cleaning.py::clean_dataset()</code> drops any row
+<p><code>src/template_eda_notebook/eda/cleaning.py::clean_dataset()</code> drops any row
 missing a numeric feature and returns a <code>CleaningReport</code>
 recording how many rows entered, how many remained, and how many were
 dropped. This exemplar makes a deliberate choice — listwise deletion
@@ -829,7 +829,7 @@ constant or single-row column to zeros instead of producing
 <code>inf</code>/<code>NaN</code>.</p>
 <h2 data-number="3.3" id="descriptive-statistics"><span
 class="header-section-number">3.3</span> Descriptive statistics</h2>
-<p><code>src/eda/statistics.py::summary_statistics()</code> returns one
+<p><code>src/template_eda_notebook/eda/statistics.py::summary_statistics()</code> returns one
 <code>ColumnSummary</code> per numeric column — count of non-missing
 observations, mean, sample standard deviation, minimum, median, and
 maximum — computed with real pandas aggregation.
@@ -838,7 +838,7 @@ grouped by the categorical column, sorted by group name for
 deterministic output.</p>
 <h2 data-number="3.4" id="correlation-structure"><span
 class="header-section-number">3.4</span> Correlation structure</h2>
-<p><code>src/eda/correlation.py::correlation_matrix()</code> returns the
+<p><code>src/template_eda_notebook/eda/correlation.py::correlation_matrix()</code> returns the
 Pearson correlation matrix of the numeric columns <span class="citation"
 data-cites="tukey1977eda">(<a href="#ref-tukey1977eda"
 role="doc-biblioref">Tukey 1977</a>)</span>. The companion
@@ -850,7 +850,7 @@ pair appears exactly once.</p>
 <h2 data-number="3.5" id="figure-data-preparers"><span
 class="header-section-number">3.5</span> Figure-data preparers</h2>
 <p>Plotting is kept out of the library entirely.
-<code>src/eda/figures.py</code> returns <em>plot-ready data
+<code>src/template_eda_notebook/eda/figures.py</code> returns <em>plot-ready data
 structures</em> — bin counts and edges for a histogram, a square value
 grid plus labels for a correlation heatmap, and sorted category counts
 for a bar chart — as frozen dataclasses of plain numbers. The thin
@@ -888,7 +888,7 @@ href="../../../../docs/_generated/COUNTS.md"><code>docs/_generated/COUNTS.md</co
 <h2 data-number="3.7" id="figure-generation-contract"><span
 class="header-section-number">3.7</span> Figure generation contract</h2>
 <p>Each figure in <code>03_results.md</code> maps to a figure-data
-preparer in <code>src/eda/figures.py</code>: <code>histogram_data</code>
+preparer in <code>src/template_eda_notebook/eda/figures.py</code>: <code>histogram_data</code>
 → height histogram, <code>correlation_heatmap_data</code> →
 feature-correlation heatmap, and <code>group_count_data</code> →
 per-group row counts. Captions name the preparer and the key parameters
@@ -902,7 +902,7 @@ dataset. Every figure and the summary table are produced by the <a
 href="https://github.com/docxology/template/blob/main/projects/templates/template_eda_notebook/scripts/eda_analysis.py">EDA
 analysis orchestrator</a> (<code>scripts/eda_analysis.py</code>), which
 calls the tested figure-data preparers in
-<code>src/eda/figures.py</code>. Running the script regenerates the
+<code>src/template_eda_notebook/eda/figures.py</code>. Running the script regenerates the
 figures under <code>../figures/</code> and the summary CSV under
 <code>output/data/</code>; the prose below describes what those
 artifacts show.</p>
@@ -923,10 +923,10 @@ height across the complete-case dataset, binned by
 <code>histogram_data()</code> and plotted by the analysis script.</p>
 <figure id="fig:height_histogram">
 <img src="../figures/height_histogram.png"
-alt="Figure 1: Height distribution: bin counts produced by histogram_data(frame, &quot;height_cm&quot;, bins=10) in src/eda/figures.py and plotted as a bar chart by scripts/eda_analysis.py ." />
+alt="Figure 1: Height distribution: bin counts produced by histogram_data(frame, &quot;height_cm&quot;, bins=10) in src/template_eda_notebook/eda/figures.py and plotted as a bar chart by scripts/eda_analysis.py ." />
 <figcaption>Figure 1: Height distribution: bin counts
 produced by <code>histogram_data(frame, "height_cm", bins=10)</code> in
-<code>src/eda/figures.py</code> and plotted as a bar chart by
+<code>src/template_eda_notebook/eda/figures.py</code> and plotted as a bar chart by
 <code>scripts/eda_analysis.py</code>. The bin counts sum to the number
 of complete-case rows; the shape is the roughly bell-shaped spread
 expected from the generating process.</figcaption>
@@ -978,7 +978,7 @@ non-missing observations, mean, sample standard deviation, minimum,
 median, and maximum for one numeric feature.</p>
 <table id="tbl:summary_statistics">
 <caption>Table 1: Summary-statistics table written by the analysis
-script from <code>src/eda/statistics.py::summary_statistics()</code>.
+script from <code>src/template_eda_notebook/eda/statistics.py::summary_statistics()</code>.
 The concrete numbers are reproduced verbatim by running the script — the
 manuscript intentionally does not transcribe volatile values, so prose
 and CSV cannot drift.</caption>
@@ -1048,7 +1048,7 @@ class="header-section-number">5.1</span> Exemplar achievements</h2>
 <p>Operating as the EDA exemplar for the Research Project Template
 methodology, the project deployed the three foundational pillars:</p>
 <ol type="1">
-<li><strong><code>src/eda/</code> library</strong>: pure pandas/numpy
+<li><strong><code>src/template_eda_notebook/eda/</code> library</strong>: pure pandas/numpy
 data transforms — loading, cleaning, summary statistics, correlation,
 and figure-data preparation — with no plotting, no file I/O, and no
 <code>infrastructure</code> imports.</li>
@@ -1067,7 +1067,7 @@ class="header-section-number">5.2.1</span> The notebook -&gt; tested src
 extraction workflow</h3>
 <p>The hallmark of this exemplar is the discipline it teaches: explore
 fast in a cell, and the moment a computation matters, move it into
-<code>src/eda/</code> behind a failing test. The walkthrough notebook
+<code>src/template_eda_notebook/eda/</code> behind a failing test. The walkthrough notebook
 imports only the library’s public surface and defines no functions of
 its own, a property the test suite enforces structurally so it cannot
 regress.</p>
@@ -1086,7 +1086,7 @@ class="header-section-number">5.3</span> Key insights</h2>
 every number in sec. <a href="#sec:results">4</a> is produced by a
 tested function and regenerated on demand, so prose and artifacts cannot
 drift.</li>
-<li><strong>Purity enables reuse</strong>: because <code>src/eda/</code>
+<li><strong>Purity enables reuse</strong>: because <code>src/template_eda_notebook/eda/</code>
 returns plot-ready data and never touches a display backend, the same
 functions serve the notebook, the headless script, and the
 manuscript.</li>
@@ -1167,7 +1167,7 @@ columns:</p>
 </tbody>
 </table>
 <p>These roles are declared once in
-<code>src/eda/dataset.py::DatasetSchema</code>, which the statistics,
+<code>src/template_eda_notebook/eda/dataset.py::DatasetSchema</code>, which the statistics,
 correlation, and figure functions consult. The generating process makes
 weight depend positively on height (a strong correlation) while resting
 heart rate is only weakly related, and a few numeric cells are left
@@ -1222,7 +1222,7 @@ class="header-section-number">6.5</span> Relation to figures</h2>
 <thead>
 <tr>
 <th>Figure (sec. <a href="#sec:results">4</a>)</th>
-<th>Figure-data preparer (<code>src/eda/figures.py</code>)</th>
+<th>Figure-data preparer (<code>src/template_eda_notebook/eda/figures.py</code>)</th>
 <th>Primary inputs</th>
 </tr>
 </thead>
@@ -1323,7 +1323,7 @@ counts.</li>
 <li><code>clean_dataset()</code> reports exactly how many rows it
 removed, so the complete-case row count is a checkable invariant.</li>
 <li><code>generate_measurements()</code>
-(<code>src/eda/generate.py</code>) regenerates a deterministic
+(<code>src/template_eda_notebook/eda/generate.py</code>) regenerates a deterministic
 <em>sibling</em> of the dataset from a fixed NumPy seed: the same
 schema, 120 rows, the same missingness pattern, and the same correlation
 sign structure. The original fixture’s exact random draw order is not
@@ -1389,7 +1389,7 @@ class="header-section-number">8.3</span> What this project proves about
 the template</h2>
 <p>The analytical steps here are standard. The
 <strong>non-standard</strong> contribution is procedural: the same
-tested functions in <code>src/eda/</code> back the interactive notebook,
+tested functions in <code>src/template_eda_notebook/eda/</code> back the interactive notebook,
 the headless analysis script, and this manuscript, so the figures and
 the summary table always refer to the same code. That pattern is what
 downstream projects should copy — whether the domain is survey data,

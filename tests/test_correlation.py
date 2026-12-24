@@ -84,6 +84,45 @@ class TestStrongestPairs:
         seen = {frozenset((a, b)) for a, b, _ in pairs}
         assert len(seen) == 3
 
+    def test_constant_column_pairs_are_omitted(self):
+        frame = pd.DataFrame(
+            {
+                "constant": [9, 9, 9],
+                "x": [1, 2, 3],
+                "y": [2, 4, 6],
+            }
+        )
+        matrix = frame.corr()
+        pairs = strongest_pairs(matrix, top_n=1)
+        assert len(pairs) == 1
+        assert pairs[0][0:2] == ("x", "y")
+        assert abs(pairs[0][2] - 1.0) < 1e-12
+
+    def test_constant_column_pairs_are_omitted_in_any_column_order(self):
+        frame = pd.DataFrame(
+            {
+                "y": [2, 4, 6],
+                "constant": [9, 9, 9],
+                "x": [1, 2, 3],
+            }
+        )
+        matrix = frame.corr()
+        pairs = strongest_pairs(matrix, top_n=3)
+        assert len(pairs) == 1
+        assert set(pairs[0][0:2]) == {"x", "y"}
+        assert abs(pairs[0][2] - 1.0) < 1e-12
+
+    def test_all_constant_matrix_has_no_ranked_pairs(self):
+        frame = pd.DataFrame(
+            {
+                "a": [1, 1, 1],
+                "b": [2, 2, 2],
+                "c": [3, 3, 3],
+            }
+        )
+        matrix = frame.corr()
+        assert strongest_pairs(matrix, top_n=3) == []
+
     def test_top_n_zero_returns_empty(self):
         cleaned, _ = clean_dataset(load_dataset())
         matrix = correlation_matrix(cleaned)

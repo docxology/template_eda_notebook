@@ -188,7 +188,7 @@ carrying logic.</p>
 <p>Operating as the EDA exemplar for the Research Project Template
 methodology, the project deployed the three foundational pillars:</p>
 <ol type="1">
-<li><strong><code>src/eda/</code> library</strong>: pure pandas/numpy
+<li><strong><code>src/template_eda_notebook/eda/</code> library</strong>: pure pandas/numpy
 data transforms — loading, cleaning, summary statistics, correlation,
 and figure-data preparation — with no plotting, no file I/O, and no
 <code>infrastructure</code> imports.</li>
@@ -204,7 +204,7 @@ notebook, script, and manuscript aligned.</li>
 -&gt; tested src extraction workflow</h3>
 <p>The hallmark of this exemplar is the discipline it teaches: explore
 fast in a cell, and the moment a computation matters, move it into
-<code>src/eda/</code> behind a failing test. The walkthrough notebook
+<code>src/template_eda_notebook/eda/</code> behind a failing test. The walkthrough notebook
 imports only the library’s public surface and defines no functions of
 its own, a property the test suite enforces structurally so it cannot
 regress.</p>
@@ -222,7 +222,7 @@ every number in <span class="citation"
 data-cites="sec:results">[@sec:results]</span> is produced by a tested
 function and regenerated on demand, so prose and artifacts cannot
 drift.</li>
-<li><strong>Purity enables reuse</strong>: because <code>src/eda/</code>
+<li><strong>Purity enables reuse</strong>: because <code>src/template_eda_notebook/eda/</code>
 returns plot-ready data and never touches a display backend, the same
 functions serve the notebook, the headless script, and the
 manuscript.</li>
