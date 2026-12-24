@@ -1,66 +1,67 @@
-"""Exploratory data analysis (EDA) primitives for the notebook exemplar.
+"""Legacy ``eda`` import surface backed by the canonical package.
 
-This subpackage holds the *tested* EDA logic that the walkthrough notebook
-(`notebooks/eda_walkthrough.ipynb`) and the thin analysis scripts call. It is
-deliberately self-contained: it imports only ``numpy`` / ``pandas`` and never
-imports ``infrastructure.*`` or any sibling project, so the library stays
-forkable and obeys the no-cross-project-import drift rule.
-
-The public surface is re-exported from ``src.__init__`` so callers can write
-``from src import load_dataset`` regardless of internal module layout.
+Compatibility shim: this subpackage re-exports
+:mod:`template_eda_notebook.eda` so existing ``import eda`` callers keep
+working. All behaviour lives in the canonical package; new code should import
+``template_eda_notebook.eda``.
 """
 
 from __future__ import annotations
 
-from .cleaning import CleaningReport, clean_dataset, normalize_numeric
-from .correlation import correlation_matrix, strongest_pairs
-from .dataset import DatasetSchema, default_dataset_path, load_dataset, numeric_columns
-from .figures import (
+from template_eda_notebook.eda import (
     CORRELATION_COLOR_LIMITS,
     EDA_FIGURE_SPECS,
     FIGURE_REGISTRY_SCHEMA,
+    CleaningReport,
+    ColumnSummary,
     CorrelationFigureData,
+    DatasetSchema,
     EdaFigureSpec,
     GroupCountFigureData,
     HistogramFigureData,
+    build_binding_receipt,
+    clean_dataset,
     correlation_heatmap_data,
+    correlation_matrix,
+    default_dataset_path,
     eda_figure_spec,
+    eda_figure_specs_for_data,
     group_count_data,
+    group_means,
     histogram_data,
+    load_dataset,
+    normalize_numeric,
+    numeric_columns,
+    strongest_pairs,
+    summary_statistics,
+    validate_binding,
 )
-from .statistics import ColumnSummary, group_means, summary_statistics
-from .notebook_binding import build_binding_receipt, validate_binding
 
 __all__ = [
-    # dataset
-    "DatasetSchema",
-    "load_dataset",
-    "default_dataset_path",
-    "numeric_columns",
-    # cleaning
-    "CleaningReport",
-    "clean_dataset",
-    "normalize_numeric",
-    # statistics
-    "ColumnSummary",
-    "summary_statistics",
-    "group_means",
-    # notebook binding
-    "build_binding_receipt",
-    "validate_binding",
-    # correlation
-    "correlation_matrix",
-    "strongest_pairs",
-    # figure-data preparers
-    "HistogramFigureData",
-    "CorrelationFigureData",
-    "GroupCountFigureData",
-    "EdaFigureSpec",
     "CORRELATION_COLOR_LIMITS",
     "EDA_FIGURE_SPECS",
     "FIGURE_REGISTRY_SCHEMA",
-    "histogram_data",
+    "CleaningReport",
+    "ColumnSummary",
+    "CorrelationFigureData",
+    "DatasetSchema",
+    "EdaFigureSpec",
+    "GroupCountFigureData",
+    "HistogramFigureData",
+    "build_binding_receipt",
+    "clean_dataset",
     "correlation_heatmap_data",
-    "group_count_data",
+    "correlation_matrix",
+    "default_dataset_path",
     "eda_figure_spec",
+    "eda_figure_specs_for_data",
+    "group_count_data",
+    "group_means",
+    "histogram_data",
+    "load_dataset",
+    "normalize_numeric",
+    "numeric_columns",
+    "strongest_pairs",
+    "summary_statistics",
+    "validate_binding",
 ]

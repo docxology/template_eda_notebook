@@ -1,4 +1,4 @@
-"""Exercise the standalone wheel's legacy EDA import surface."""
+"""Exercise the legacy ``eda`` import surface backed by the canonical package."""
 
 from __future__ import annotations
 
@@ -9,9 +9,18 @@ import pandas as pd
 import pytest
 
 import eda
+import eda.correlation as legacy_correlation
 import project_paths
+import template_eda_notebook.eda as canonical
+import template_eda_notebook.eda.correlation as canonical_correlation
 from eda.generate import generate_measurements
 from eda.notebook_binding import build_binding_receipt, validate_binding
+
+
+def test_legacy_modules_reexport_canonical_implementation() -> None:
+    assert eda.load_dataset is canonical.load_dataset
+    assert eda.strongest_pairs is canonical.strongest_pairs
+    assert legacy_correlation.strongest_pairs is canonical_correlation.strongest_pairs
 
 
 def test_legacy_loader_accepts_custom_schema(tmp_path: Path) -> None:

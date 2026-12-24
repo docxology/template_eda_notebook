@@ -34,6 +34,35 @@ def _current_specs(module):
     )
 
 
+class TestEdaAnalysisBootstrap:
+    """Import bootstrap keeps project source ahead of any optional monorepo root."""
+
+    def test_standalone_layout_has_no_ancestor_path(self, tmp_path):
+        module = _load_script_module()
+        project = tmp_path / "checkout"
+        (project / "src").mkdir(parents=True)
+        assert module._bootstrap_paths(project) == (project / "src", project)
+
+    def test_monorepo_layout_appends_monorepo_root_last(self, tmp_path):
+        module = _load_script_module()
+        monorepo = tmp_path / "monorepo"
+        (monorepo / "infrastructure").mkdir(parents=True)
+        project = monorepo / "projects" / "templates" / "template_eda_notebook"
+        (project / "src").mkdir(parents=True)
+        assert module._bootstrap_paths(project) == (project / "src", project, monorepo)
+
+    def test_install_import_paths_keeps_project_source_first(self, tmp_path, monkeypatch):
+        module = _load_script_module()
+        monorepo = tmp_path / "monorepo"
+        (monorepo / "infrastructure").mkdir(parents=True)
+        project = monorepo / "projects" / "templates" / "template_eda_notebook"
+        (project / "src").mkdir(parents=True)
+        monkeypatch.setattr(sys, "path", ["/site-packages"])
+        module._install_import_paths(project)
+        assert sys.path[0] == str(project / "src")
+        assert sys.path.index(str(monorepo)) > sys.path.index("/site-packages")
+
+
 class TestEdaAnalysisScript:
     """run_eda writes the expected artifacts under a temp project root."""
 
@@ -81,7 +110,7 @@ class TestEdaAnalysisScript:
         assert all((registry.parent / record["filename"]).is_file() for record in payload["figures"])
         records = {record["label"]: record for record in payload["figures"]}
         references: set[str] = set()
-        for path in (_PROJECT_ROOT / "manuscript").glob("*.md"):
+        for path in (_PROJECT_ROOT / "docs" / "manuscript").glob("*.md"):
             if path.name in {"AGENTS.md", "README.md"}:
                 continue
             references.update(re.findall(r"\{#(fig:[A-Za-z0-9_:-]+)\}", path.read_text(encoding="utf-8")))

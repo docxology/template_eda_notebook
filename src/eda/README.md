@@ -1,22 +1,18 @@
-# `template_eda_notebook/src/eda/`
+# `template_eda_notebook/src/eda/` (legacy compatibility shim)
 
-Tested exploratory-data-analysis library for the notebook exemplar.
-
-The walkthrough notebook (`notebooks/eda_walkthrough.ipynb`) and the thin
-analysis scripts call these functions instead of burying logic in cells or
-shell glue, so the EDA workflow is reproducible and unit-tested.
+This subpackage exists only for backwards compatibility with ``import eda``.
+Every module re-exports the canonical implementation in
+[`../template_eda_notebook/eda/`](../template_eda_notebook/eda/README.md); no
+EDA logic lives here.
 
 ## Files
 
 | File | Role |
 | --- | --- |
-| `__init__.py` | Public EDA exports re-exported from `src/__init__.py`. |
-| `dataset.py` | Load the deterministic CSV fixture; typed schema and numeric-column helpers. |
-| `cleaning.py` | Drop missing-value rows (reported, not imputed) and z-score normalize numeric columns. |
-| `statistics.py` | Per-column descriptive statistics and per-group means via `pandas`. |
-| `correlation.py` | Pearson correlation matrix and ranked strongest off-diagonal feature pairs. |
-| `figures.py` | Plot-ready figure data (histogram bins, heatmap matrix, group counts); no matplotlib. |
-| `generate.py` | Deterministic synthetic sibling of the shipped CSV fixture (fixed seed; no file I/O). |
+| `__init__.py` | Re-exports the canonical `template_eda_notebook.eda` surface. |
+| `dataset.py`, `cleaning.py`, `statistics.py`, `correlation.py`, `figures.py`, `generate.py`, `notebook_binding.py` | Pure re-export shims for their canonical counterparts. |
+
+Do not add logic here. New code should import `template_eda_notebook.eda`.
 
 ## See Also
 
