@@ -8,7 +8,9 @@ dtypes everywhere.
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
+from importlib import metadata
 from pathlib import Path
 
 import pandas as pd
@@ -17,7 +19,28 @@ import pandas as pd
 # Resolve relative to this file so the path is correct regardless of the caller's
 # working directory (never hard-code an absolute path).
 _PROJECT_ROOT = Path(__file__).resolve().parents[3]
-_DEFAULT_DATASET = _PROJECT_ROOT / "data" / "measurements.csv"
+_SOURCE_DATASET = _PROJECT_ROOT / "data" / "measurements.csv"
+_DISTRIBUTION_NAME = "template_eda_notebook"
+_INSTALLED_DATA_PARTS = ("share", "template_eda_notebook", "data", "measurements.csv")
+
+
+def _installed_dataset_path() -> Path | None:
+    """Locate the fixture shipped by an installed wheel, if one is present."""
+    try:
+        distribution = metadata.distribution(_DISTRIBUTION_NAME)
+    except metadata.PackageNotFoundError:
+        candidates = [Path(sys.prefix).joinpath(*_INSTALLED_DATA_PARTS)]
+    else:
+        candidates = [
+            Path(distribution.locate_file(file))
+            for file in distribution.files or ()
+            if tuple(file.parts[-4:]) == _INSTALLED_DATA_PARTS
+        ]
+        candidates.append(Path(distribution.locate_file("")).joinpath(*_INSTALLED_DATA_PARTS))
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate.resolve()
+    return None
 
 
 @dataclass(frozen=True)
@@ -41,8 +64,18 @@ class DatasetSchema:
 
 
 def default_dataset_path() -> Path:
-    """Return the path to the shipped CSV fixture."""
-    return _DEFAULT_DATASET
+    """Return the path to the shipped CSV fixture.
+
+    Within a source checkout this is ``data/measurements.csv`` relative to the
+    project root. An installed wheel serves the same fixture from its bundled
+    package data (``share/template_eda_notebook/data/measurements.csv``).
+    """
+    if _SOURCE_DATASET.is_file():
+        return _SOURCE_DATASET
+    installed = _installed_dataset_path()
+    if installed is not None:
+        return installed
+    return _SOURCE_DATASET
 
 
 def load_dataset(
@@ -62,11 +95,15 @@ def load_dataset(
         for missing cells (cleaning is a separate, explicit step).
 
     Raises:
-        FileNotFoundError: If the resolved path does not exist.
+        FileNotFoundError: If the resolved path does not exist. The message
+            names the missing path and explains how to pass an explicit path.
     """
-    csv_path = Path(path) if path is not None else _DEFAULT_DATASET
+    csv_path = Path(path) if path is not None else default_dataset_path()
     if not csv_path.exists():
-        raise FileNotFoundError(f"dataset CSV not found: {csv_path}")
+        raise FileNotFoundError(
+            f"dataset CSV not found: {csv_path}. "
+            "Pass an explicit path to load_dataset(path=...)."
+        )
     frame = pd.read_csv(csv_path)
     schema = schema or DatasetSchema()
     for column in schema.numeric_columns:

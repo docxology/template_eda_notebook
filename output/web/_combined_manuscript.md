@@ -1,3 +1,7 @@
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-0-start-->
+```
+
 # Abstract {#sec:abstract}
 
 Exploratory data analysis (EDA) is the most common entry point in applied
@@ -27,11 +31,19 @@ the moment a computation matters, move it into the library behind a failing
 test — verified by a zero-mock suite and a structural notebook-binding check
 ([@sec:reproducibility]).
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-0-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-1-start-->
+```
 
 # Introduction {#sec:introduction}
 
@@ -70,14 +82,14 @@ tested library the moment a computation matters.** Concretely:
 
 ## Template architecture context
 
-The project sits on the repository's three pillars:
+The project sits on the repository’s three pillars:
 
 1. **`src/template_eda_notebook/eda/` library**: pure pandas/numpy data transforms — no plotting, no
    file I/O, no `infrastructure` imports. This purity is what makes the library
    forkable and trivially testable.
 2. **`tests/` framework**: a zero-mock suite that exercises the library against
    the shipped CSV and tiny real frames, plus a structural check that the
-   notebook's imports bind to the library's public surface.
+   notebook’s imports bind to the library’s public surface.
 3. **`docs/` knowledge base**: architectural guidelines, the testing
    philosophy, and the operational rules that govern agents editing this tree.
 
@@ -91,7 +103,7 @@ positively on height (a strong, easy-to-see correlation) while resting heart
 rate is only weakly related, and a few cells are left blank to exercise the
 missing-data path honestly.
 
-## Reader's guide to the manuscript
+## Reader’s guide to the manuscript
 
 - **[@sec:methodology]** ties each EDA step to its function in `src/template_eda_notebook/eda/`.
 - **[@sec:results]** is figure-centric: each panel names the figure-data
@@ -103,11 +115,19 @@ missing-data path honestly.
 - **[@sec:scope]** states scope and related literature so the exemplar is not
   mistaken for a general-purpose EDA toolkit.
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-1-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-2-start-->
+```
 
 # Methodology {#sec:methodology}
 
@@ -176,11 +196,16 @@ The project is governed by a strict zero-mock policy, evaluated by running
 2. **Script test** runs `run_eda()` against a temporary output root and asserts
    that real PNG figures and a real summary CSV are written.
 3. **Notebook test** parses the real `.ipynb` and asserts it is valid nbformat,
-   that every name imported `from src` exists in the library's public surface,
+   that every name imported `from src` exists in the library’s public surface,
    and that no cell defines its own `def`/`class`.
-4. **Coverage gate**: CI enforces a ≥90% statement-coverage gate on
-   `projects/templates/template_eda_notebook/src/`; the live figure is tracked in
-   [`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md).
+4. **Coverage gate**: CI enforces a minimum of 90% statement coverage on
+   `src/`; falling below that floor fails the gate outright (`--cov-fail-under`
+   enforces it). Any drop below the floor fails the test process itself rather
+   than producing a warning. The live figure is tracked in
+   [`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md). Negative
+   control: `tests/test_cleaning.py::TestCleanDataset::test_all_rows_missing_yields_empty`
+   feeds an all-invalid input frame and asserts the documented empty-frame result,
+   so the measured coverage exercises failure behavior, not only happy paths.
 
 ## Figure generation contract
 
@@ -191,11 +216,19 @@ Each figure in `03_results.md` maps to a figure-data preparer in
 count, value range) so reviewers can navigate from the PDF to the code without
 inferring hidden defaults.
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-2-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-3-start-->
+```
 
 # Results {#sec:results}
 
@@ -204,7 +237,7 @@ figure and the summary table are produced by the
 [EDA analysis orchestrator](https://github.com/docxology/template/blob/main/projects/templates/template_eda_notebook/scripts/eda_analysis.py)
 (`scripts/eda_analysis.py`),
 which calls the tested figure-data preparers in `src/template_eda_notebook/eda/figures.py`. Running
-the script regenerates the figures under `../figures/` and the summary CSV
+the script regenerates the figures under `output/figures/` and the summary CSV
 under `output/data/`; the prose below describes what those artifacts show.
 
 ## Dataset and missingness
@@ -222,14 +255,14 @@ leaving a complete-case dataset for the analysis below.
 complete-case dataset, binned by `histogram_data()` and plotted by the analysis
 script.
 
-![Height distribution: bin counts produced by `histogram_data(frame, "height_cm", bins=10)` in `src/template_eda_notebook/eda/figures.py` and plotted as a bar chart by `scripts/eda_analysis.py`. The bin counts sum to the number of complete-case rows; the shape is the roughly bell-shaped spread expected from the generating process.](../figures/height_histogram.png){#fig:height_histogram}
+![Height distribution: bin counts produced by `histogram_data(frame, "height_cm", bins=10)` in `src/template_eda_notebook/eda/figures.py` and plotted as a bar chart by `scripts/eda_analysis.py`. The bin counts sum to the number of complete-case rows; the shape is the roughly bell-shaped spread expected from the generating process.](../../output/figures/height_histogram.png){#fig:height_histogram}
 
 ## Group composition
 
 [@fig:group_counts] reports how many complete-case rows fall in each group,
 computed by `group_count_data()` (labels sorted for deterministic output).
 
-![Rows per group: sorted category labels and aligned counts from `group_count_data()`. The three groups are of comparable, though not identical, size; the counts sum to the complete-case row total.](../figures/group_counts.png){#fig:group_counts}
+![Rows per group: sorted category labels and aligned counts from `group_count_data()`. The three groups are of comparable, though not identical, size; the counts sum to the complete-case row total.](../../output/figures/group_counts.png){#fig:group_counts}
 
 ## Correlation structure
 
@@ -238,14 +271,14 @@ three numeric features, computed by `correlation_matrix()` and prepared for the
 heatmap by `correlation_heatmap_data()`. The diagonal is unity by construction
 and the matrix is symmetric.
 
-![Feature correlation heatmap: values from `correlation_heatmap_data()` (which wraps `correlation_matrix(method="pearson")`) rendered with a diverging colour map on the fixed range $[-1, 1]$. Height and weight are strongly positively correlated; resting heart rate is only weakly related to the other two.](../figures/correlation_heatmap.png){#fig:correlation_heatmap}
+![Feature correlation heatmap: values from `correlation_heatmap_data()` (which wraps `correlation_matrix(method="pearson")`) rendered with a diverging colour map on the fixed range $[-1, 1]$. Height and weight are strongly positively correlated; resting heart rate is only weakly related to the other two.](../../output/figures/correlation_heatmap.png){#fig:correlation_heatmap}
 
 `strongest_pairs(matrix, top_n=3)` ranks the distinct feature pairs by absolute
-correlation while preserving sign. On the shipped data the dominant relationship
-is **height ~ weight** (a strong positive correlation, by design), followed by
-the comparatively weak **height ~ resting heart rate** (slightly negative) and
-**weight ~ resting heart rate**. This ranking is the single most useful artifact
-of the first pass: it points directly at the relationship worth modelling next.
+correlation while preserving sign. In the sample data, **height and weight**
+show the strongest correlation, a positive relationship built into the dataset.
+**Height and resting heart rate** show a weak negative correlation. The weakest
+correlation is between **weight and resting heart rate**. This ranking points
+to height and weight as the first pair worth modelling.
 
 ## Summary statistics
 
@@ -277,7 +310,7 @@ The analysis was validated through the zero-mock `tests/` suite:
   against the shipped CSV and hand-built frames.
 - **Script test** runs `run_eda()` against a temporary output root and confirms
   real PNG figures and a real summary CSV are written.
-- **Notebook test** confirms the walkthrough notebook binds to the library's
+- **Notebook test** confirms the walkthrough notebook binds to the library’s
   public surface and carries no logic in its cells.
 
 All tests pass with coverage exceeding the 90% project gate, with no mocks.
@@ -293,11 +326,19 @@ point of the exemplar. Because every number is produced by a tested function and
 regenerated on demand, the prose here describes structure and provenance rather
 than transcribing values that would drift the moment the data changed.
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-3-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-4-start-->
+```
 
 # Conclusion {#sec:conclusion}
 
@@ -315,8 +356,7 @@ project deployed the three foundational pillars:
    cleaning, summary statistics, correlation, and figure-data preparation — with
    no plotting, no file I/O, and no `infrastructure` imports.
 2. **`tests/` integrity**: a zero-mock suite over the shipped dataset and
-   hand-built frames, plus a structural notebook-binding check, all under a ≥90%
-   project coverage gate.
+   hand-built frames, plus a structural notebook-binding check, all subject to a minimum of 90% project coverage.
 3. **`docs/` knowledge operations**: architecture, testing philosophy, and
    operational rules that keep the notebook, script, and manuscript aligned.
 
@@ -326,7 +366,7 @@ project deployed the three foundational pillars:
 
 The hallmark of this exemplar is the discipline it teaches: explore fast in a
 cell, and the moment a computation matters, move it into `src/template_eda_notebook/eda/` behind a
-failing test. The walkthrough notebook imports only the library's public surface
+failing test. The walkthrough notebook imports only the library’s public surface
 and defines no functions of its own, a property the test suite enforces
 structurally so it cannot regress.
 
@@ -367,11 +407,19 @@ stay synchronized across rebuilds. The pipeline produced the figures referenced
 in [@sec:results], wrote `output/data/summary_statistics.csv`, and rendered this
 markdown together with `config.yaml` into PDF.
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-4-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-5-start-->
+```
 
 # Experimental Setup {#sec:experimental_setup}
 
@@ -427,9 +475,9 @@ numeric features.
 The typical analysis order is:
 
 1. `scripts/eda_analysis.py` — loads and cleans the dataset, then writes
-   `../figures/*.png` and `output/data/summary_statistics.csv`, printing each
+   `output/figures/*.png` and `output/data/summary_statistics.csv`, printing each
    output path for manifest collection.
-2. PDF rendering reads `manuscript/*.md` and `config.yaml` so figure paths and
+2. PDF rendering reads `docs/manuscript/*.md` and `docs/manuscript/config.yaml` so figure paths and
    prose match the analysis that just completed.
 
 ## Relation to figures
@@ -443,16 +491,24 @@ The typical analysis order is:
 This table is descriptive documentation only; it is not executed as code during
 the build.
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-5-end-->
+```
+
 
 
 ---
 
 
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-6-start-->
+```
+
 # Reproducibility {#sec:reproducibility}
 
 This section explains how to regenerate every artifact in the study from a clean
-checkout. The exemplar's reproducibility guarantee is structural: each result is
+checkout. The exemplar’s reproducibility guarantee is structural: each result is
 produced by a tested function and a thin script, never transcribed by hand.
 
 ## How to regenerate everything
@@ -502,8 +558,8 @@ source of truth.
 - `generate_measurements()` (`src/template_eda_notebook/eda/generate.py`) regenerates a deterministic
   *sibling* of the dataset from a fixed NumPy seed: the same schema, 120 rows,
   the same missingness pattern, and the same correlation sign structure. The
-  original fixture's exact random draw order is not recoverable, so the
-  generator deliberately reproduces the fixture's documented contract rather
+  original fixture’s exact random draw order is not recoverable, so the
+  generator deliberately reproduces the fixture’s documented contract rather
   than a byte-exact clone.
 
 ## Verification (no hand-transcribed numbers)
@@ -513,8 +569,12 @@ analysis script or registered in `data/claim_ledger.yaml` for evidence-registry
 validation. The manuscript intentionally does not embed volatile values, so
 prose and artifacts cannot disagree. The notebook itself is verified
 structurally by `tests/test_notebook.py`, which confirms it is valid nbformat,
-that its `from src` imports resolve to the library's public surface, and that no
+that its `from src` imports resolve to the library’s public surface, and that no
 cell defines its own logic.
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-6-end-->
+```
 
 
 
@@ -522,18 +582,22 @@ cell defines its own logic.
 
 
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-7-start-->
+```
+
 # Scope, Related Work, and Positioning {#sec:scope}
 
 This section situates the exemplar and states explicit boundaries. The goal is
 not to compete with comprehensive treatments of exploratory data analysis
 [@tukey1977eda] or statistical graphics [@wilkinson2005grammar], but to show how
-a minimal, test-backed EDA story fits the template's reproducibility and
+a minimal, test-backed EDA story fits the template’s reproducibility and
 rendering stack [@peng2011reproducible].
 
 ## Exploratory data analysis
 
 The practice of examining a dataset before formal modelling — looking at
-distributions, missingness, and relationships — traces to Tukey's foundational
+distributions, missingness, and relationships — traces to Tukey’s foundational
 work [@tukey1977eda] and is supported in modern practice by the pandas data
 analysis toolkit [@mckinney2010pandas] and the broader scientific-Python
 stack [@harris2020numpy]. The present manuscript restricts attention to a
@@ -574,19 +638,31 @@ reproducibility concerns — tested functions, a thin script, and a structurally
 verified notebook — remain visible rather than buried under analytical
 complexity.
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-7-end-->
+```
+
 
 
 ---
 
 
 
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-8-start-->
+```
+
 # References {#sec:references}
 
-Bibliography lives in [`manuscript/references.bib`](references.bib) and is read by Pandoc during PDF render. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
+Bibliography lives in [`references.bib`](references.bib) and is read by Pandoc during PDF render. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
 
 To validate that `references.bib` is syntactically clean and contains the required fields per entry type:
 
 ```bash
 uv run python -m infrastructure.reference.citation.cli validate \
-    projects/templates/template_eda_notebook/manuscript/references.bib --strict
+    projects/templates/template_eda_notebook/docs/manuscript/references.bib --strict
+```
+
+```{=html}
+<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-8-end-->
 ```

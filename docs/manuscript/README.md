@@ -6,7 +6,7 @@ thin analysis script — every claim traces to a tested function in `src/templat
 
 ## Manuscript Structure
 
-The `manuscript/` directory contains the raw markdown the renderer
+The `docs/manuscript/` directory contains the raw markdown the renderer
 (`infrastructure/rendering/pdf_renderer.py`) transforms into the final PDF:
 
 - `00_abstract.md`: Abstract — the EDA archetype and the headline finding.
@@ -27,7 +27,7 @@ graph TD
 
     Script["scripts/eda_analysis.py"]:::project
     Lib["src/template_eda_notebook/eda/*"]:::project
-    Manuscript["manuscript/*.md"]:::project
+    Manuscript["docs/manuscript/*.md"]:::project
     Rendering["infrastructure.rendering"]:::infra
 
     Script -->|calls| Lib

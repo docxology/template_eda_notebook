@@ -53,7 +53,7 @@ and update `src/template_eda_notebook/eda/dataset.py::DatasetSchema` to match it
 2. Check the output directory exists and is writable.
 3. Validate `docs/manuscript/config.yaml`:
    ```bash
-   uv run python -c "import yaml; yaml.safe_load(open('projects/templates/template_eda_notebook/manuscript/config.yaml'))"
+   uv run python -c "import yaml; yaml.safe_load(open('projects/templates/template_eda_notebook/docs/manuscript/config.yaml'))"
    ```
 
 ## `output/figures/` is empty after running the script
@@ -142,7 +142,7 @@ uv run pytest projects/templates/template_eda_notebook/tests \
 **Fix.** Validate before running:
 
 ```bash
-uv run python -c "import yaml; yaml.safe_load(open('projects/templates/template_eda_notebook/manuscript/config.yaml'))"
+uv run python -c "import yaml; yaml.safe_load(open('projects/templates/template_eda_notebook/docs/manuscript/config.yaml'))"
 ```
 
 ## See also

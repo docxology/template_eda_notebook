@@ -93,5 +93,5 @@ grep -r "from infrastructure\|import infrastructure" projects/templates/template
 
 - [../AGENTS.md](../AGENTS.md) — Full project documentation.
 - [../README.md](../README.md) — Project quick start.
-- [manuscript/AGENTS.md](manuscript/AGENTS.md) — Manuscript directory rules and figure protocol.
+- [docs/manuscript/AGENTS.md](manuscript/AGENTS.md) — Manuscript directory rules and figure protocol.
 - [output_conventions.md](output_conventions.md) — Output directory structure and regeneration.

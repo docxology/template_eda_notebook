@@ -92,4 +92,4 @@ misleads future contributors; it just means no pre-commit hook catches it.
 - [`../AGENTS.md`](../AGENTS.md) — Project-level documentation.
 - [`../pyproject.toml`](../pyproject.toml) — Coverage gate settings.
 - [`../tests/conftest.py`](../tests/conftest.py) — `sys.path` setup and `MPLBACKEND=Agg`.
-- [`manuscript/AGENTS.md`](manuscript/AGENTS.md) — Manuscript directory rules.
+- [`docs/manuscript/AGENTS.md`](manuscript/AGENTS.md) — Manuscript directory rules.

@@ -62,6 +62,13 @@ from template_eda_notebook.eda import (  # noqa: E402
 from template_eda_notebook.project_paths import project_output_dirs  # noqa: E402
 
 
+def _dataset_path(project_root: Path | None) -> Path | None:
+    """Resolve the dataset for an isolated project root, or the default fixture."""
+    if project_root is None:
+        return None
+    return Path(project_root) / "data" / "measurements.csv"
+
+
 def run_eda(project_root: Path | None = None) -> list[Path]:
     """Execute the EDA pipeline, optionally against an isolated project root."""
     dirs = project_output_dirs(project_root)
@@ -70,7 +77,7 @@ def run_eda(project_root: Path | None = None) -> list[Path]:
     figures_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    cleaned, _report = clean_dataset(load_dataset())
+    cleaned, _report = clean_dataset(load_dataset(_dataset_path(project_root)))
     written: list[Path] = []
 
     hist = histogram_data(cleaned, "height_cm", bins=10)

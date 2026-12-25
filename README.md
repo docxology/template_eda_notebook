@@ -228,7 +228,9 @@ See [AGENTS.md](AGENTS.md) for technical documentation and
 
 ## Optional hardening
 
-Default CI builds this template's wheel and runs focused behavioral tests. Further
+This standalone checkout ships no automated CI workflow, so run the documented
+test, coverage, and validation commands locally. The template monorepo's
+default CI builds this template's wheel and runs focused behavioral tests. Further
 hardening can add notebook execution on additional datasets and outside-checkout installations. The complete suites and native/provider acceptance remain opt-in;
 see [functional CI and hardening](https://github.com/docxology/template/blob/main/docs/development/ci.md) for commands
 and the evidence each lane establishes.

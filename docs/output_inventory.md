@@ -54,7 +54,7 @@ uv run python scripts/pipeline/stage_05_copy.py --project templates/template_eda
 
 - [`output_conventions.md`](output_conventions.md) — layout, regeneration policy, troubleshooting.
 - [`rendering_pipeline.md`](rendering_pipeline.md) — manuscript → PDF flow.
-- [`manuscript/AGENTS.md`](manuscript/AGENTS.md) — manuscript directory and figure protocol.
+- [`docs/manuscript/AGENTS.md`](manuscript/AGENTS.md) — manuscript directory and figure protocol.
 
 `output/reports/notebook_execution.json` is the portable scientific summary from
 `scripts/execute_notebook.py`: relative source/input hashes, executed-cell count,
