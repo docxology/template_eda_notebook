@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+
 import template_eda_notebook.eda.dataset as dataset_module
 from template_eda_notebook.eda.dataset import (
     DatasetSchema,

@@ -39,10 +39,8 @@ def _scanned_markdown_files() -> list[Path]:
 
 def _normalize_reference(reference: str) -> str:
     reference = reference.strip().strip("`")
-    if reference.startswith(_MONOREPO_PREFIX):
-        reference = reference[len(_MONOREPO_PREFIX) :]
-    if reference.startswith("./"):
-        reference = reference[2:]
+    reference = reference.removeprefix(_MONOREPO_PREFIX)
+    reference = reference.removeprefix("./")
     return reference
 
 
