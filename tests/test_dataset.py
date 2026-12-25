@@ -8,15 +8,23 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
+import template_eda_notebook.eda.dataset as dataset_module
 from template_eda_notebook.eda.dataset import (
     DatasetSchema,
     default_dataset_path,
     load_dataset,
     numeric_columns,
 )
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestDatasetSchema:
@@ -124,3 +132,95 @@ class TestNumericColumns:
         frame = pd.DataFrame({"x": [1.0], "y": [2.0]})
         schema = DatasetSchema(numeric_columns=("x", "y"))
         assert numeric_columns(frame, schema) == ["x", "y"]
+
+
+class TestInstalledDistribution:
+    """An installed wheel resolves the bundled fixture outside the checkout."""
+
+    def test_installed_layout_loads_bundled_dataset(self, tmp_path: Path) -> None:
+        prefix = tmp_path / "venv"
+        site_packages = prefix / "lib" / "python3.14" / "site-packages"
+        shutil.copytree(
+            _PROJECT_ROOT / "src" / "template_eda_notebook",
+            site_packages / "template_eda_notebook",
+            ignore=shutil.ignore_patterns("__pycache__"),
+        )
+        bundled = prefix / "share" / "template_eda_notebook" / "data" / "measurements.csv"
+        bundled.parent.mkdir(parents=True)
+        shutil.copyfile(_PROJECT_ROOT / "data" / "measurements.csv", bundled)
+
+        dist_info = site_packages / "template_eda_notebook-2.0.0.dist-info"
+        dist_info.mkdir()
+        (dist_info / "METADATA").write_text(
+            "Metadata-Version: 2.1\nName: template-eda-notebook\nVersion: 2.0.0\n",
+            encoding="utf-8",
+        )
+        (dist_info / "RECORD").write_text(
+            "template_eda_notebook/__init__.py,,\n"
+            "../../../share/template_eda_notebook/data/measurements.csv,,\n",
+            encoding="utf-8",
+        )
+
+        script = (
+            "import sys\n"
+            f"sys.path.insert(0, {str(site_packages)!r})\n"
+            "import template_eda_notebook as package\n"
+            "print(package.default_dataset_path())\n"
+            "print(len(package.load_dataset()))\n"
+        )
+        result = subprocess.run(
+            [sys.executable, "-I", "-c", script],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+
+        assert result.stdout.splitlines() == [str(bundled.resolve()), "120"]
+
+
+class TestDefaultDatasetResolution:
+    """Fallbacks when the source-checkout fixture is unavailable."""
+
+    def test_share_directory_fallback(self, tmp_path: Path, monkeypatch) -> None:
+        bundled = tmp_path / "share" / "template_eda_notebook" / "data" / "measurements.csv"
+        bundled.parent.mkdir(parents=True)
+        shutil.copyfile(_PROJECT_ROOT / "data" / "measurements.csv", bundled)
+        monkeypatch.setattr(dataset_module, "_SOURCE_DATASET", tmp_path / "missing.csv")
+        monkeypatch.setattr(sys, "prefix", str(tmp_path))
+        monkeypatch.setattr(sys, "path", [str(tmp_path / "no-site-packages")])
+
+        assert dataset_module.default_dataset_path() == bundled.resolve()
+        assert len(dataset_module.load_dataset()) == 120
+
+    def test_installed_distribution_record_is_preferred(self, tmp_path: Path, monkeypatch) -> None:
+        prefix = tmp_path / "venv"
+        site_packages = prefix / "lib" / "python3.14" / "site-packages"
+        bundled = prefix / "share" / "template_eda_notebook" / "data" / "measurements.csv"
+        bundled.parent.mkdir(parents=True)
+        shutil.copyfile(_PROJECT_ROOT / "data" / "measurements.csv", bundled)
+        dist_info = site_packages / "template_eda_notebook-2.0.0.dist-info"
+        dist_info.mkdir(parents=True)
+        (dist_info / "METADATA").write_text(
+            "Metadata-Version: 2.1\nName: template-eda-notebook\nVersion: 2.0.0\n",
+            encoding="utf-8",
+        )
+        (dist_info / "RECORD").write_text(
+            "template_eda_notebook/__init__.py,,\n"
+            "../../../share/template_eda_notebook/data/measurements.csv,,\n",
+            encoding="utf-8",
+        )
+        monkeypatch.setattr(dataset_module, "_SOURCE_DATASET", tmp_path / "missing.csv")
+        monkeypatch.setattr(sys, "path", [str(site_packages), *sys.path])
+
+        assert dataset_module.default_dataset_path() == bundled.resolve()
+
+    def test_missing_source_and_installed_dataset_returns_missing_path(self, tmp_path: Path, monkeypatch) -> None:
+        missing = tmp_path / "missing.csv"
+        monkeypatch.setattr(dataset_module, "_SOURCE_DATASET", missing)
+        monkeypatch.setattr(sys, "prefix", str(tmp_path / "empty-prefix"))
+        monkeypatch.setattr(sys, "path", [str(tmp_path / "no-site-packages")])
+
+        assert dataset_module.default_dataset_path() == missing
+        with pytest.raises(FileNotFoundError, match="Pass an explicit path"):
+            dataset_module.load_dataset()

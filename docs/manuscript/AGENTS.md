@@ -4,7 +4,7 @@ type: "manuscript_guide"
 version: "1.0.0"
 ---
 
-# Manuscript (`projects/templates/template_eda_notebook/manuscript/`)
+# Manuscript (`docs/manuscript/`)
 
 Repository-wide agent rules for this exemplar live in
 [`../docs/agent_instructions.md`](../agent_instructions.md). This file

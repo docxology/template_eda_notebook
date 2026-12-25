@@ -9,7 +9,7 @@ analysis script, tests) can write `from template_eda_notebook import load_datase
 never import `infrastructure.*` or sibling projects. `notebook_execution.py` is
 an explicit runtime adapter using NBClient/nbformat/Jupyter client and the declared
 `research-project-template` SDK custody/process APIs pinned by project metadata outside the pure transforms.
-Only this file may import Layer1 under `manuscript/layer_contract.yaml`;
+Only this file may import Layer1 under `docs/manuscript/layer_contract.yaml`;
 `notebook_publication.py` and every EDA transform remain independent.
 
 ## Key Concepts
@@ -48,7 +48,7 @@ flowchart LR
 
 ## Configuration as Source of Truth
 
-Manuscript and publication metadata are read from `manuscript/config.yaml`
+Manuscript and publication metadata are read from `docs/manuscript/config.yaml`
 (the configuration single source of truth). The EDA library itself is
 parameter-light: the dataset schema is declared in `src/template_eda_notebook/eda/dataset.py`
 (`DatasetSchema`) and the shipped CSV path resolves relative to the project

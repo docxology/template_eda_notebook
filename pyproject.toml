@@ -87,6 +87,11 @@ exclude_lines = [
 where = ["src"]
 include = ["template_eda_notebook*", "eda*"]
 
+[tool.setuptools.data-files]
+# Ship the deterministic fixture with the wheel so an installed distribution
+# can still resolve the documented default dataset path.
+"share/template_eda_notebook/data" = ["data/measurements.csv"]
+
 # Compatibility contract for this independent exemplar release.
 [tool.template]
 platform_version = "5.3.0"
