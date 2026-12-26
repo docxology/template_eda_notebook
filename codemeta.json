@@ -14,7 +14,7 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/template_eda_notebook",
-  "dateModified": "2026-07-10",
+  "dateModified": "2026-12-26",
   "identifier": "10.5281/zenodo.21086292",
   "keywords": [
     "exploratory data analysis",
@@ -25,6 +25,7 @@
     "correlation analysis"
   ],
   "license": "https://spdx.org/licenses/MIT",
-  "name": "Exploratory Data Analysis: A Reproducible Notebook Template",
-  "version": "1.0.0"
+  "name": "template_eda_notebook",
+  "version": "2.0.0",
+  "description": "Fully-tested exploratory-data-analysis library with a computational-notebook walkthrough"
 }

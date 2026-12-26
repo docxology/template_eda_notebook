@@ -234,3 +234,10 @@ default CI builds this template's wheel and runs focused behavioral tests. Furth
 hardening can add notebook execution on additional datasets and outside-checkout installations. The complete suites and native/provider acceptance remain opt-in;
 see [functional CI and hardening](https://github.com/docxology/template/blob/main/docs/development/ci.md) for commands
 and the evidence each lane establishes.
+
+## License and citation
+
+This template is released under the MIT License; see [LICENSE](LICENSE). Cite it
+using the metadata in [CITATION.cff](CITATION.cff). Tests and verification
+commands are listed in [docs/verification.md](docs/verification.md), and release
+history is in [CHANGELOG.md](CHANGELOG.md).
