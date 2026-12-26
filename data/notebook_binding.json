@@ -5,7 +5,7 @@
   },
   "refresh_command": "uv run python scripts/refresh_notebook_binding.py",
   "schema_version": "template-eda-notebook-binding-v1",
-  "source_digest": "3b8035dde72c860d85c7863f16eb808ab7a1572cc08144b891cc2c3402627791",
+  "source_digest": "6f3694e379fa0e9d4aee36f57aee46ed8cb5a7619227d422d8ae901a95cbe528",
   "sources": [
     {
       "path": "scripts/execute_notebook.py"

@@ -11,6 +11,8 @@ callers (notebook cells, thin scripts, tests) can write
 ``from template_eda_notebook import load_dataset, summary_statistics``.
 """
 
+__version__ = "2.0.0"
+
 from .eda import (
     CORRELATION_COLOR_LIMITS,
     EDA_FIGURE_SPECS,
