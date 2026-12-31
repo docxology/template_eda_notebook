@@ -1,5 +1,5 @@
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-0-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-0-start-->
 ```
 
 # Abstract {#sec:abstract}
@@ -32,7 +32,7 @@ test — verified by a zero-mock suite and a structural notebook-binding check
 ([@sec:reproducibility]).
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-0-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-0-end-->
 ```
 
 
@@ -42,7 +42,7 @@ test — verified by a zero-mock suite and a structural notebook-binding check
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-1-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-1-start-->
 ```
 
 # Introduction {#sec:introduction}
@@ -116,7 +116,7 @@ missing-data path honestly.
   mistaken for a general-purpose EDA toolkit.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-1-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-1-end-->
 ```
 
 
@@ -126,7 +126,7 @@ missing-data path honestly.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-2-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-2-start-->
 ```
 
 # Methodology {#sec:methodology}
@@ -217,7 +217,7 @@ count, value range) so reviewers can navigate from the PDF to the code without
 inferring hidden defaults.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-2-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-2-end-->
 ```
 
 
@@ -227,7 +227,7 @@ inferring hidden defaults.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-3-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-3-start-->
 ```
 
 # Results {#sec:results}
@@ -327,7 +327,7 @@ regenerated on demand, the prose here describes structure and provenance rather
 than transcribing values that would drift the moment the data changed.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-3-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-3-end-->
 ```
 
 
@@ -337,7 +337,7 @@ than transcribing values that would drift the moment the data changed.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-4-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-4-start-->
 ```
 
 # Conclusion {#sec:conclusion}
@@ -408,7 +408,7 @@ in [@sec:results], wrote `output/data/summary_statistics.csv`, and rendered this
 markdown together with `config.yaml` into PDF.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-4-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-4-end-->
 ```
 
 
@@ -418,7 +418,7 @@ markdown together with `config.yaml` into PDF.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-5-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-5-start-->
 ```
 
 # Experimental Setup {#sec:experimental_setup}
@@ -492,7 +492,7 @@ This table is descriptive documentation only; it is not executed as code during
 the build.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-5-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-5-end-->
 ```
 
 
@@ -502,7 +502,7 @@ the build.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-6-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-6-start-->
 ```
 
 # Reproducibility {#sec:reproducibility}
@@ -573,7 +573,7 @@ that its `from src` imports resolve to the library’s public surface, and that 
 cell defines its own logic.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-6-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-6-end-->
 ```
 
 
@@ -583,7 +583,7 @@ cell defines its own logic.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-7-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-7-start-->
 ```
 
 # Scope, Related Work, and Positioning {#sec:scope}
@@ -639,7 +639,7 @@ verified notebook — remain visible rather than buried under analytical
 complexity.
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-7-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-7-end-->
 ```
 
 
@@ -649,12 +649,12 @@ complexity.
 
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-8-start-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-8-start-->
 ```
 
 # References {#sec:references}
 
-Bibliography lives in [`references.bib`](references.bib) and is read by Pandoc during PDF render. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
+Pandoc reads the bibliography from `docs/manuscript/references.bib` when rendering the PDF. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
 
 To validate that `references.bib` is syntactically clean and contains the required fields per entry type:
 
@@ -664,5 +664,5 @@ uv run python -m infrastructure.reference.citation.cli validate \
 ```
 
 ```{=html}
-<!--template-web-source-46f2aaa2a5e3de2f942d1348084fd4e318b1f8a7e3ee3313ad5c4493c25c2b29-8-end-->
+<!--template-web-source-6f46267754ef447777db5e1d7f13861e46d1086775c7e4372cc54b389ef8ceec-8-end-->
 ```

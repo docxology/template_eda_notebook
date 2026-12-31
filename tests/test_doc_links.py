@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,7 @@ def _markdown_files() -> list[Path]:
         _PROJECT_ROOT / "STANDALONE.md",
     ]
     files.extend(sorted((_PROJECT_ROOT / "docs").rglob("*.md")))
+    files.extend(sorted((_PROJECT_ROOT / ".agents/skills").glob("*/SKILL.md")))
     return [path for path in files if path.is_file()]
 
 
@@ -85,8 +87,38 @@ def _relative_links(path: Path) -> list[str]:
 
 @pytest.mark.parametrize("path", _markdown_files(), ids=lambda p: str(p.relative_to(_PROJECT_ROOT)))
 def test_relative_markdown_links_resolve(path: Path) -> None:
-    missing = [target for target in _relative_links(path) if not (path.parent / target).resolve().exists()]
+    missing = []
+    for target in _relative_links(path):
+        destination = (path.parent / target).resolve()
+        if not destination.is_relative_to(_PROJECT_ROOT) or not destination.exists():
+            missing.append(target)
     assert missing == [], f"{path.relative_to(_PROJECT_ROOT)} has broken relative links: {missing}"
+
+
+def test_references_section_does_not_link_to_a_missing_web_asset() -> None:
+    section = _PROJECT_ROOT / "docs/manuscript/99_references.md"
+    assert "docs/manuscript/references.bib" in _inline_manuscript_references(section)
+    assert all(Path(link).name != "references.bib" for link in _relative_links(section))
+
+
+def test_standalone_setup_matches_the_lock_and_ci() -> None:
+    project = tomllib.loads((_PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    lock = tomllib.loads((_PROJECT_ROOT / "uv.lock").read_text(encoding="utf-8"))
+    sdk = "research-project-template"
+    source = project["tool"]["uv"]["sources"][sdk]
+    locked = next(package for package in lock["package"] if package["name"] == sdk)
+    git_source, separator, commit = locked["source"]["git"].partition("#")
+    assert git_source == f"{source['git']}?tag={source['tag']}"
+    assert separator and re.fullmatch(r"[a-f0-9]{40}", commit)
+    assert source["tag"] == f"v{locked['version']}"
+
+    command = "uv sync --locked --extra dev --python 3.14"
+    for relative in ("README.md", "STANDALONE.md", "docs/verification.md", ".github/workflows/ci.yml"):
+        text = (_PROJECT_ROOT / relative).read_text(encoding="utf-8")
+        assert command in text, relative
+    readme = (_PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.index(command) < readme.index("TEMPLATE_SDK_WHEEL")
+    assert 'uv pip install --no-sources --python .venv/bin/python "$TEMPLATE_SDK_WHEEL"' in readme
 
 
 @pytest.mark.parametrize(

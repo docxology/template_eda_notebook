@@ -6,6 +6,12 @@ declared in `pyproject.toml`.
 
 ## [Unreleased]
 
+### Fixed
+
+- Document the locked standalone setup and reserve the SDK wheel recipe for copies without a lockfile.
+- Link the notebook skill and manuscript guide to the public exemplar roster from standalone checkouts.
+- Identify the bibliography by its source path so regenerated pages need no adjacent BibTeX file.
+
 ## [2.0.0] - 2026-12-26
 
 ### Added

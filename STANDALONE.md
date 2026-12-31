@@ -59,16 +59,22 @@ rsync -a \
 
 ## Validation Commands
 
-Use the [parent README's actual SDK/own-runtime recipe](README.md) before
-running project-local commands. From the prepared copied project root:
+From the standalone repository root, use the committed [uv.lock](uv.lock)
+and `[tool.uv.sources]` in [pyproject.toml](pyproject.toml). The lock pins
+the Template SDK’s Git revision. Follow the same setup as
+[CI](.github/workflows/ci.yml) and the [verification guide](docs/verification.md).
+
+```bash
+uv sync --locked --extra dev --python 3.14
+```
+
+For a copy without a lockfile, use the [SDK wheel fallback](README.md#standalone-project-commands)
+before running these commands.
 
 ```bash
 .venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
 .venv/bin/python scripts/eda_analysis.py
 ```
-
-Standalone checkouts ship no `uv.lock`: the declared SDK is installed from an
-explicit `$TEMPLATE_SDK_WHEEL` as described in the [README](README.md).
 
 Fresh-kernel notebook execution, independent numerical readback and native
 rendering retain their complete original custody requirements; EDA-only output
@@ -79,9 +85,8 @@ monorepo and an already prepared project interpreter.
 
 The EDA library uses NumPy/Pandas without direct SDK imports. The complete
 project still declares the installed SDK for its orchestration and notebook
-guardian. Prepare the genuine matching wheel and development dependencies as
-the README describes; an infrastructure-free library is not a dependency-free
-complete suite or an accepted notebook/native run.
+guardian. The locked setup installs that SDK and the development dependencies
+needed for the complete suite.
 
 ## What Not To Claim
 

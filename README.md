@@ -83,17 +83,29 @@ uv run python scripts/pipeline/stage_05_copy.py --project templates/template_eda
 
 Paths beginning `projects/templates/`, `scripts/pipeline/`, or `scripts/audit/`
 below are **monorepo-root** paths, not files shipped at a standalone root.
-The EDA library remains infrastructure-free; analysis and notebook execution use
-the declared SDK. Prepare Python 3.14 or 3.15 with an explicitly supplied
-matching SDK wheel. This standalone repository ships no `uv.lock` and no
-`tool.uv.sources`; `research-project-template` is not published on PyPI, so
-`uv lock`/`uv sync` cannot resolve it here. Use this wheel installation recipe
-instead:
+From the standalone repository root, use the committed [uv.lock](uv.lock)
+and the `[tool.uv.sources]` entry in [pyproject.toml](pyproject.toml).
+The lock pins the Git revision of `research-project-template` for tag
+`v5.3.0`. Analysis and notebook execution use this SDK. The first sync
+needs access to the Git source and packages unless they are already cached.
+
+```bash
+uv sync --locked --extra dev --python 3.14
+```
+
+This is the [CI setup](.github/workflows/ci.yml). For a copied project
+**without a lockfile** that needs a local SDK wheel, use this fallback
+instead of the sync command.
 
 ```bash
 : "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the genuine SDK wheel matching pyproject.toml}"
 uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
+uv pip install --no-sources --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
+```
+
+After either setup, verify the environment and run the analysis and notebook.
+
+```bash
 .venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
 .venv/bin/python scripts/eda_analysis.py
 .venv/bin/python scripts/execute_notebook.py --startup-timeout 30 --cell-timeout 60 --run-timeout 180
