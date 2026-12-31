@@ -3,13 +3,13 @@
     "pdf": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "0.20",
-      "total_size_bytes": 209841,
+      "size_mb": "0.15",
+      "total_size_bytes": 161583,
       "largest_files": [
         {
           "name": "template_eda_notebook_combined.pdf",
-          "size_mb": "0.20",
-          "size_bytes": 209841,
+          "size_mb": "0.15",
+          "size_bytes": 161583,
           "path": "pdf/template_eda_notebook_combined.pdf"
         }
       ],
@@ -20,8 +20,8 @@
     "web": {
       "exists": true,
       "file_count": 13,
-      "size_mb": "2.22",
-      "total_size_bytes": 2328245,
+      "size_mb": "2.21",
+      "total_size_bytes": 2321825,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -32,13 +32,13 @@
         {
           "name": "index.html",
           "size_mb": "0.07",
-          "size_bytes": 74005,
+          "size_bytes": 73350,
           "path": "web/index.html"
         },
         {
           "name": "manuscript__03_results.html",
           "size_mb": "0.03",
-          "size_bytes": 31908,
+          "size_bytes": 31270,
           "path": "web/manuscript__03_results.html"
         }
       ],
@@ -52,26 +52,26 @@
     "slides": {
       "exists": true,
       "file_count": 9,
-      "size_mb": "0.42",
-      "total_size_bytes": 435636,
+      "size_mb": "0.31",
+      "total_size_bytes": 322200,
       "largest_files": [
         {
           "name": "03_results_slides.pdf",
-          "size_mb": "0.11",
-          "size_bytes": 110738,
+          "size_mb": "0.09",
+          "size_bytes": 89478,
           "path": "slides/03_results_slides.pdf"
         },
         {
           "name": "05_experimental_setup_slides.pdf",
-          "size_mb": "0.05",
-          "size_bytes": 54016,
+          "size_mb": "0.04",
+          "size_bytes": 37677,
           "path": "slides/05_experimental_setup_slides.pdf"
         },
         {
-          "name": "04_conclusion_slides.pdf",
-          "size_mb": "0.05",
-          "size_bytes": 53040,
-          "path": "slides/04_conclusion_slides.pdf"
+          "name": "02_methodology_slides.pdf",
+          "size_mb": "0.04",
+          "size_bytes": 37124,
+          "path": "slides/02_methodology_slides.pdf"
         }
       ],
       "extensions": {
@@ -200,7 +200,7 @@
     }
   },
   "total_files": 33,
-  "total_size_mb": 2.8926000595092773,
+  "total_size_mb": 2.732274055480957,
   "largest_files": [
     {
       "name": "source-web-fonts.js",
@@ -211,73 +211,73 @@
     },
     {
       "name": "template_eda_notebook_combined.pdf",
-      "size_mb": "0.20",
-      "size_bytes": 209841,
+      "size_mb": "0.15",
+      "size_bytes": 161583,
       "category": "pdf",
       "path": "pdf/template_eda_notebook_combined.pdf"
     },
     {
       "name": "03_results_slides.pdf",
-      "size_mb": "0.11",
-      "size_bytes": 110738,
+      "size_mb": "0.09",
+      "size_bytes": 89478,
       "category": "slides",
       "path": "slides/03_results_slides.pdf"
     },
     {
       "name": "index.html",
       "size_mb": "0.07",
-      "size_bytes": 74005,
+      "size_bytes": 73350,
       "category": "web",
       "path": "web/index.html"
     },
     {
       "name": "05_experimental_setup_slides.pdf",
-      "size_mb": "0.05",
-      "size_bytes": 54016,
+      "size_mb": "0.04",
+      "size_bytes": 37677,
       "category": "slides",
       "path": "slides/05_experimental_setup_slides.pdf"
     },
     {
-      "name": "04_conclusion_slides.pdf",
-      "size_mb": "0.05",
-      "size_bytes": 53040,
-      "category": "slides",
-      "path": "slides/04_conclusion_slides.pdf"
-    },
-    {
       "name": "02_methodology_slides.pdf",
-      "size_mb": "0.05",
-      "size_bytes": 50518,
+      "size_mb": "0.04",
+      "size_bytes": 37124,
       "category": "slides",
       "path": "slides/02_methodology_slides.pdf"
     },
     {
       "name": "06_reproducibility_slides.pdf",
-      "size_mb": "0.05",
-      "size_bytes": 49875,
+      "size_mb": "0.03",
+      "size_bytes": 36489,
       "category": "slides",
       "path": "slides/06_reproducibility_slides.pdf"
     },
     {
+      "name": "04_conclusion_slides.pdf",
+      "size_mb": "0.03",
+      "size_bytes": 34098,
+      "category": "slides",
+      "path": "slides/04_conclusion_slides.pdf"
+    },
+    {
       "name": "01_introduction_slides.pdf",
-      "size_mb": "0.04",
-      "size_bytes": 44432,
+      "size_mb": "0.03",
+      "size_bytes": 31811,
       "category": "slides",
       "path": "slides/01_introduction_slides.pdf"
     },
     {
-      "name": "07_scope_and_related_work_slides.pdf",
+      "name": "manuscript__03_results.html",
       "size_mb": "0.03",
-      "size_bytes": 32624,
-      "category": "slides",
-      "path": "slides/07_scope_and_related_work_slides.pdf"
+      "size_bytes": 31270,
+      "category": "web",
+      "path": "web/manuscript__03_results.html"
     }
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 0.2001199722290039,
-    "web": 2.2203874588012695,
-    "slides": 0.4154548645019531,
+    "pdf": 0.1540975570678711,
+    "web": 2.2142648696899414,
+    "slides": 0.30727386474609375,
     "figures": 0.04544544219970703,
     "data": 0.008191108703613281,
     "reports": 0.0030012130737304688

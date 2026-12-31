@@ -50,4 +50,4 @@ uv run python scripts/pipeline/stage_05_copy.py --project templates/template_eda
 - Project contract: [`AGENTS.md`](../../../AGENTS.md)
 - README: [`README.md`](../../../README.md)
 - TODO: [`TODO.md`](../../../TODO.md)
-- Exemplar roster: [`projects/AGENTS.md`](../../../../../AGENTS.md)
+- Exemplar roster: [`projects/AGENTS.md`](https://github.com/docxology/template/blob/5b3b6a1a2776081ba4a51c85a334b9bd4b985b96/projects/AGENTS.md#permanent-canonical-exemplars)

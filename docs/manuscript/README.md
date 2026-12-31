@@ -55,4 +55,4 @@ figure protocol.
 
 - [`SYNTAX.md`](SYNTAX.md) — Pandoc citation / cross-reference conventions.
 - [`../../../docs/guides/manuscript-semantics.md`](https://github.com/docxology/template/blob/main/docs/guides/manuscript-semantics.md) — Repository-wide manuscript semantics.
-- [`../../../AGENTS.md`](../../../AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.
+- [`projects/AGENTS.md`](https://github.com/docxology/template/blob/5b3b6a1a2776081ba4a51c85a334b9bd4b985b96/projects/AGENTS.md#permanent-canonical-exemplars) — public exemplar roster.
